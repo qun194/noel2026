@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cây Thông Giáng Sinh của Qag</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+
+  <style>
+    :root {
+      --gold-primary: #facc15;
+      --gold-glow: rgba(250, 204, 21, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #112240 0%, #070d19 65%, #03060c 100%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #f8fafc;
+      user-select: none;
+    }
+
+    .font-serif-title {
+      font-family: 'Playfair Display', serif;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      cursor: grab;
+    }
+
+    #canvas-container:active {
+      cursor: grabbing;
+    }
+
+    #labels-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .bell-tag {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: auto;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: #fef08a;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 12px rgba(250, 204, 21, 0.25);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, border-color 0.2s, opacity 0.25s;
+    }
+
+    .bell-tag:hover, .bell-tag.active-hover {
+      transform: translate(-50%, -112%) scale(1.1);
+      background: rgba(250, 204, 21, 0.95);
+      color: #0f172a;
+      border-color: #ffffff;
+      box-shadow: 0 6px 24px rgba(250, 204, 21, 0.65);
+      z-index: 20;
+    }
+
+    .bell-tag .bell-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #facc15;
+      box-shadow: 0 0 8px #facc15;
+      animation: pulseDot 1.8s infinite ease-in-out;
+    }
+
+    .bell-tag:hover .bell-dot {
+      background: #0f172a;
+      box-shadow: none;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .glass-gold {
+      background: linear-gradient(145deg, rgba(23, 37, 66, 0.88), rgba(11, 18, 34, 0.94));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(250, 204, 21, 0.15);
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(250, 204, 21, 0.4);
+      border-radius: 8px;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="canvas-container"></div>
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+  <div id="labels-layer"></div>
+
+  <header class="fixed top-0 left-0 right-0 z-10 pointer-events-none p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <div class="pointer-events-auto text-center sm:text-left">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-xs font-medium mb-1.5">
+        <span>Giang Sinh An Lanh 2026</span>
+      </div>
+      <h1 class="font-serif-title text-2xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 drop-shadow-[0_2px_12px_rgba(250,204,21,0.35)]">
+        Cây Thông Giáng Sinh của Qag
+      </h1>
+      <p class="text-slate-300/90 text-xs sm:text-sm mt-1">
+        Chạm vào quả chuông mang tên bạn và nhập mật khẩu để mở lời nhắn bí mật
+      </p>
+    </div>
+
+    <div class="pointer-events-auto flex items-center gap-2 flex-wrap justify-center">
+      <div class="glass-panel rounded-xl flex items-center overflow-hidden">
+        <button id="btn-music" onclick="toggleMusic()" class="hover:bg-slate-800/90 text-amber-200 px-3.5 py-2 text-xs sm:text-sm font-medium flex items-center gap-2 transition active:scale-95" title="Bật/Tắt hộp nhạc Giáng sinh">
+          <span id="music-icon">🔇</span>
+          <span id="music-label">Hộp Nhạc Noel</span>
+        </button>
+        <button id="btn-next-song" onclick="switchChristmasSong()" class="hidden border-l border-white/10 hover:bg-amber-400/20 text-amber-300 px-2.5 py-2 text-xs font-medium transition active:scale-95" title="Đổi bản nhạc Giáng sinh khác">
+          ⏭️
+        </button>
+      </div>
+
+      <button id="btn-snow" onclick="toggleSnow()" class="glass-panel hover:bg-slate-800/90 text-sky-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2 transition active:scale-95" title="Bật/Tắt tuyết rơi">
+        <span>❄️</span>
+        <span class="hidden md:inline" id="snow-label">Tuyết: Bật</span>
+      </button>
+
+      <button onclick="openDirectoryModal()" class="glass-panel hover:bg-slate-800/90 text-emerald-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2 transition active:scale-95" title="Danh sách các quả chuông">
+        <span>🔔</span>
+        <span>Tìm tên (<span id="bell-count-badge">0</span>)</span>
+      </button>
+
+      <button onclick="openAdminAuthModal()" class="glass-panel hover:bg-amber-500/20 border-amber-400/30 text-amber-300 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2 transition active:scale-95" title="Khu vực quản lý của Qag">
+        <span>⚙️</span>
+        <span class="hidden sm:inline">Góc của Qag</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-10 pointer-events-none w-max max-w-[92vw]">
+    <div class="glass-panel px-4 py-2 rounded-full text-[11px] sm:text-xs text-slate-300 flex items-center gap-3 shadow-lg">
+      <span>Kéo để xoay cây</span>
+      <span class="text-slate-600">|</span>
+      <span>Cuộn / Chụm để phóng to</span>
+      <span class="text-slate-600 hidden sm:inline">|</span>
+      <span class="hidden sm:inline text-amber-300">Chọn chuông có tên bạn</span>
+    </div>
+  </div>
+
+  <div id="toast-box" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+    <div id="toast-content" class="glass-gold px-5 py-2.5 rounded-full text-sm font-medium text-amber-200 shadow-2xl flex items-center gap-2">
+      <span id="toast-icon">✨</span>
+      <span id="toast-text">Thông báo</span>
+    </div>
+  </div>
+
+  <div id="bell-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="glass-gold w-full max-w-md rounded-3xl p-6 sm:p-7 relative transform transition-all scale-95 opacity-0" id="bell-modal-card">
+      <button onclick="closeBellModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition">
+        ✕
+      </button>
+
+      <div class="text-center mb-5">
+        <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-amber-300/25 to-yellow-600/25 border border-amber-400/40 flex items-center justify-center text-3xl animate-float shadow-[0_0_25px_rgba(250,204,21,0.3)]">
+          🔔
+        </div>
+        <span class="text-xs uppercase tracking-widest text-amber-300/80 font-semibold">Quả chuông dành riêng cho</span>
+        <h2 id="modal-recipient-name" class="font-serif-title text-2xl sm:text-3xl font-bold text-white mt-1">
+          Tên Người Nhận
+        </h2>
+      </div>
+
+      <form id="unlock-form" onsubmit="handleUnlockMessage(event)" class="space-y-4">
+        <div>
+          <label for="bell-password-input" class="block text-xs font-medium text-slate-300 mb-1.5">
+            Nhập mật khẩu Qag đã gửi cho bạn:
+          </label>
+          <div class="relative">
+            <input
+              type="password"
+              id="bell-password-input"
+              placeholder="••••••••"
+              autocomplete="off"
+              class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-amber-400/35 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 text-center text-lg tracking-widest"
+              required
+            />
+            <button type="button" onclick="togglePasswordVisibility('bell-password-input', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-amber-300 text-sm px-2 py-1">
+              👁️
+            </button>
+          </div>
+          <p id="password-error-msg" class="text-rose-400 text-xs mt-2 text-center hidden">
+            Mật khẩu chưa đúng rồi, thử lại nhé!
+          </p>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-300 text-slate-950 font-bold text-sm sm:text-base shadow-[0_8px_25px_rgba(250,204,21,0.4)] transition transform active:scale-[0.98]">
+          Mở Lời Nhắn Từ Qag
+        </button>
+
+        <div class="pt-1 text-center">
+          <button type="button" onclick="showPasswordHint()" class="text-xs text-slate-400 hover:text-amber-300 underline underline-offset-4 transition">
+            Gợi ý mật khẩu mẫu để xem thử?
+          </button>
+          <p id="password-hint-text" class="text-xs text-amber-200/90 mt-1.5 hidden bg-amber-400/10 py-1.5 px-3 rounded-lg border border-amber-400/20"></p>
+        </div>
+      </form>
+
+      <div id="unlocked-message-view" class="hidden space-y-5">
+        <div class="p-5 rounded-2xl bg-gradient-to-b from-amber-500/10 to-slate-900/80 border border-amber-300/30 relative">
+          <div class="text-amber-300/40 text-4xl font-serif-title leading-none mb-1">"</div>
+          <p id="secret-message-body" class="text-slate-100 text-sm sm:text-base leading-relaxed whitespace-pre-line font-normal max-h-60 overflow-y-auto custom-scroll pr-1">
+            Nội dung lời chúc...
+          </p>
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-amber-300">
+            <span>Giáng Sinh An Lành</span>
+            <span class="font-serif-title italic text-sm font-semibold">— Từ Qag</span>
+          </div>
+        </div>
+
+        <div class="flex gap-2.5">
+          <button onclick="closeBellModal()" class="flex-1 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium text-sm transition">
+            Quay lại cây thông
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="directory-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="glass-gold w-full max-w-md rounded-3xl p-6 relative">
+      <button onclick="closeDirectoryModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition">
+        ✕
+      </button>
+
+      <h3 class="font-serif-title text-xl sm:text-2xl font-bold text-amber-300 mb-1">
+        Danh Sách Quả Chuông
+      </h3>
+      <p class="text-xs text-slate-300 mb-4">
+        Chọn tên của bạn để camera bay tới quả chuông và mở lời nhắn:
+      </p>
+
+      <input
+        type="text"
+        id="search-bell-input"
+        oninput="renderDirectoryList(this.value)"
+        placeholder="Gõ tên để tìm nhanh..."
+        class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-amber-400 mb-3"
+      />
+
+      <div id="directory-list" class="max-h-72 overflow-y-auto custom-scroll space-y-2 pr-1"></div>
+    </div>
+  </div>
+
+  <div id="admin-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="glass-gold w-full max-w-2xl rounded-3xl p-6 sm:p-7 relative max-h-[90vh] flex flex-col">
+      <button onclick="closeAdminModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition">
+        ✕
+      </button>
+
+      <div id="admin-login-view" class="py-4 text-center max-w-sm mx-auto w-full">
+        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-2xl">
+          🔐
+        </div>
+        <h3 class="font-serif-title text-2xl font-bold text-amber-300">Góc Quản Lý của Qag</h3>
+        <p class="text-xs text-slate-300 mt-1 mb-5">
+          Nhập mã PIN quản trị để thêm/sửa quả chuông, mật khẩu và xuất mã nguồn lên GitHub Pages.
+        </p>
+        <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+          <input
+            type="password"
+            id="admin-pin-input"
+            placeholder="Nhập mã PIN quản trị"
+            class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-amber-400/35 text-center text-white tracking-widest focus:outline-none focus:border-amber-400"
+            required
+          />
+          <p id="admin-pin-error" class="text-xs text-rose-400 hidden">Mã PIN không chính xác!</p>
+          <button type="submit" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">
+            Vào Bảng Điều Khiển
+          </button>
+        </form>
+      </div>
+
+      <div id="admin-dashboard-view" class="hidden flex-col overflow-hidden h-full">
+        <div class="mb-4 pr-8">
+          <h3 class="font-serif-title text-xl sm:text-2xl font-bold text-amber-300">
+            Tùy Chỉnh Chuông & Lời Nhắn của Qag
+          </h3>
+          <p class="text-xs text-slate-300 mt-0.5">
+            Thay đổi được lưu ngay trên trình duyệt. Nhấn <strong>"Sao chép dữ liệu để dán vào code"</strong> để dán vào code khi đưa web lên mạng cho bạn bè xem!
+          </p>
+        </div>
+
+        <form id="admin-bell-form" onsubmit="saveBellItem(event)" class="bg-slate-900/75 border border-white/10 rounded-2xl p-4 mb-4 space-y-3">
+          <input type="hidden" id="edit-bell-id" value="" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Tên trên quả chuông *</label>
+              <input type="text" id="input-bell-name" placeholder="VD: Minh, Trang..." required class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-white/15 text-sm text-white focus:border-amber-400 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Mật khẩu mở chuông *</label>
+              <input type="text" id="input-bell-pass" placeholder="VD: 1234 hoặc ngày sinh" required class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-white/15 text-sm text-white focus:border-amber-400 focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Lời nhắn từ Qag *</label>
+            <textarea id="input-bell-msg" rows="2" placeholder="Viết lời chúc Giáng sinh dành riêng cho người này..." required class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-white/15 text-sm text-white focus:border-amber-400 focus:outline-none"></textarea>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button type="button" id="btn-cancel-edit" onclick="resetAdminForm()" class="hidden px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-xs text-slate-300">
+              Hủy sửa
+            </button>
+            <button type="submit" id="btn-save-bell" class="ml-auto px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition">
+              + Thêm Quả Chuông
+            </button>
+          </div>
+        </form>
+
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold text-amber-200 uppercase tracking-wider">Danh sách hiện tại (<span id="admin-total-count">0</span>)</span>
+          <div class="flex gap-2">
+            <button onclick="resetToDefaultData()" class="text-[11px] text-slate-400 hover:text-rose-300 underline">
+              Khôi phục mặc định
+            </button>
+          </div>
+        </div>
+
+        <div id="admin-bells-list" class="flex-1 overflow-y-auto custom-scroll space-y-2 pr-1 mb-4 min-h-[140px]"></div>
+
+        <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span class="text-[11px] text-slate-400">
+            Muốn bạn bè mở link đều thấy dữ liệu mới?
+          </span>
+          <button onclick="copyConfigForGitHub()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition">
+            <span>Sao chép dữ liệu để dán vào code</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PIN = "2026";
+    const STORAGE_KEY = "qag_christmas_bells_v2";
+
+    const DEFAULT_BELLS_DATA = [
+      {
+        id: "bell-1",
+        name: "Kim",
+        password: "kim123",
+        hint: "Tên viết thường không dấu + 123 (kim123)",
+        message: "Chúc Kim một mùa Giáng sinh thật ấm áp, rạng rỡ và tràn ngập niềm vui! Cảm ơn Kim vì luôn mang lại năng lượng tích cực và những khoảnh khắc đáng nhớ cùng Qag trong suốt năm qua. Merry Christmas!"
+      },
+      {
+        id: "bell-2",
+        name: "Hlinh",
+        password: "hlinh123",
+        hint: "Tên viết thường không dấu + 123 (hlinh123)",
+        message: "Gửi Hlinh, chúc bạn mùa Noel an lành, luôn xinh tươi, tự tin và mọi dự định ấp ủ đều thành hiện thực. Mong những điều dịu dàng và may mắn nhất sẽ luôn đồng hành cùng bạn!"
+      },
+      {
+        id: "bell-3",
+        name: "PThao",
+        password: "pthao123",
+        hint: "Tên viết thường không dấu + 123 (pthao123)",
+        message: "Giáng sinh vui vẻ nhé PThao! Chúc bạn có những ngày cuối năm thật bình yên, nhiều tiếng cười bên gia đình và bạn bè. Năm mới sắp tới chúc PThao luôn tỏa sáng rực rỡ nha!"
+      },
+      {
+        id: "bell-4",
+        name: "Hiền",
+        password: "hien123",
+        hint: "Tên viết thường không dấu + 123 (hien123)",
+        message: "Chúc Hiền một mùa Giáng sinh thật ngọt ngào, ấm áp và hạnh phúc! Cảm ơn Hiền đã luôn chân thành và đồng hành cùng Qag. Chúc mọi điều tốt đẹp nhất sẽ đến với bạn!"
+      },
+      {
+        id: "bell-5",
+        name: "Hoa",
+        password: "hoa123",
+        hint: "Tên viết thường không dấu + 123 (hoa123)",
+        message: "Gửi Hoa, chúc bạn mùa Giáng sinh an lành, luôn tươi tắn như những đóa hoa mùa xuân giữa trời đông và gặp thật nhiều niềm vui bất ngờ nhé! Merry Christmas from Qag!"
+      },
+      {
+        id: "bell-6",
+        name: "ĐKhôi",
+        password: "dkhoi123",
+        hint: "Tên viết thường không dấu + 123 (dkhoi123)",
+        message: "Hey ĐKhôi! Mùa đông này không lạnh vì đã có lời chúc từ Qag rồi đây. Chúc ĐKhôi Giáng sinh vui vẻ, học tập/công việc hanh thông và luôn giữ vững phong độ đỉnh cao nhé!"
+      },
+      {
+        id: "bell-7",
+        name: "MĐăng",
+        password: "mdang123",
+        hint: "Tên viết thường không dấu + 123 (mdang123)",
+        message: "Chúc MĐăng một mùa Giáng sinh thật nhiều niềm vui, sức khỏe dồi dào và bứt phá mạnh mẽ trong chặng đường sắp tới! Hy vọng anh em mình sẽ có thêm thật nhiều kỷ niệm đáng nhớ!"
+      },
+      {
+        id: "bell-8",
+        name: "Quân",
+        password: "quan123",
+        hint: "Tên viết thường không dấu + 123 (quan123)",
+        message: "Giáng sinh an lành nhé Quân! Chúc ông bạn luôn lạc quan, gặp nhiều may mắn và gặt hái được mọi mục tiêu mình đặt ra. Chúc Quân có một đêm Noel thật ấm áp!"
+      },
+      {
+        id: "bell-9",
+        name: "Đức",
+        password: "duc123",
+        hint: "Tên viết thường không dấu + 123 (duc123)",
+        message: "Chúc Đức Giáng sinh vui vẻ, ấm áp và tràn đầy năng lượng! Cảm ơn vì những cuộc trò chuyện và kỷ niệm tuyệt vời cùng Qag. Chúc Đức một năm mới vạn sự như ý nhé!"
+      }
+    ];
+
+    let bellsData = [];
+    function loadBellsData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            bellsData = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn("Không thể đọc localStorage:", e);
+      }
+      bellsData = JSON.parse(JSON.stringify(DEFAULT_BELLS_DATA));
+    }
+
+    function persistBellsData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(bellsData));
+      } catch (e) {
+        console.warn("Không thể lưu localStorage:", e);
+      }
+    }
+
+    let scene, camera, renderer, composer, bloomPass, controls;
+    let treeGroup, bellsGroup, snowLayers = [], starMesh, starHalo, fairyLightsMesh, fairyLightData = [];
+    let bellMeshes = [];
+    let raycaster = new THREE.Raycaster();
+    let pointer = new THREE.Vector2();
+    let hoveredBell = null;
+    let selectedBellData = null;
+
+    let cameraFocusTarget = null;
+    let controlsTargetGoal = new THREE.Vector3(0, 3.5, 0);
+
+    let snowEnabled = true;
+    let musicPlaying = false;
+
+    function createBarkTexture() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#3b2314";
+      ctx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 1400; i++) {
+        const x = Math.random() * 512;
+        const y = Math.random() * 512;
+        const w = 1.5 + Math.random() * 4;
+        const h = 25 + Math.random() * 90;
+        const shade = Math.random();
+        ctx.fillStyle = shade > 0.5 ? "rgba(24, 13, 7, 0.55)" : "rgba(88, 55, 34, 0.35)";
+        ctx.fillRect(x, y, w, h);
+      }
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3, 6);
+      return tex;
+    }
+
+    function createSnowNormalBumpTexture() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+      const imgData = ctx.createImageData(512, 512);
+      for (let i = 0; i < imgData.data.length; i += 4) {
+        const v = 215 + Math.random() * 40;
+        imgData.data[i] = v;
+        imgData.data[i + 1] = v;
+        imgData.data[i + 2] = 255;
+        imgData.data[i + 3] = 255;
+      }
+      ctx.putImageData(imgData, 0, 0);
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(8, 8);
+      return tex;
+    }
+
+    function initThreeJS() {
+      const container = document.getElementById("canvas-container");
+
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x050b17, 0.022);
+
+      camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 180);
+      camera.position.set(0, 4.5, 14.2);
+
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: "high-performance"
+      });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(pixelRatio);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      container.appendChild(renderer.domElement);
+
+      const renderTarget = new THREE.WebGLRenderTarget(
+        window.innerWidth * pixelRatio,
+        window.innerHeight * pixelRatio,
+        {
+          minFilter: THREE.LinearFilter,
+          magFilter: THREE.LinearFilter,
+          format: THREE.RGBAFormat,
+          encoding: THREE.sRGBEncoding
+        }
+      );
+
+      composer = new THREE.EffectComposer(renderer, renderTarget);
+      const renderScene = new THREE.RenderPass(scene, camera);
+      composer.addPass(renderScene);
+
+      bloomPass = new THREE.UnrealBloomPass(
+        new THREE.Vector2(window.innerWidth * pixelRatio, window.innerHeight * pixelRatio),
+        0.72,
+        0.55,
+        0.78
+      );
+      composer.addPass(bloomPass);
+
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.055;
+      controls.target.set(0, 3.5, 0);
+      controls.minDistance = 5.2;
+      controls.maxDistance = 24;
+      controls.maxPolarAngle = Math.PI * 0.535;
+      controls.minPolarAngle = Math.PI * 0.1;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 0.55;
+
+      controls.addEventListener("start", () => {
+        cameraFocusTarget = null;
+        controls.autoRotate = false;
+      });
+      controls.addEventListener("end", () => {
+        setTimeout(() => {
+          if (!document.getElementById("bell-modal").classList.contains("flex")) {
+            controls.autoRotate = true;
+          }
+        }, 3800);
+      });
+
+      setupLighting();
+      buildEnvironment();
+      buildRealisticChristmasTree();
+      rebuildBellsOnTree();
+      buildMultiLayerSnow();
+      buildMilkyWaySky();
+
+      window.addEventListener("resize", onWindowResize);
+      renderer.domElement.addEventListener("pointermove", onPointerMove);
+      renderer.domElement.addEventListener("pointerdown", onPointerDown);
+      renderer.domElement.addEventListener("pointerup", onPointerUp);
+    }
+
+    function setupLighting() {
+      const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x1e293b, 0.65);
+      scene.add(hemiLight);
+
+      const starPointLight = new THREE.PointLight(0xffd54f, 2.8, 22, 1.6);
+      starPointLight.position.set(0, 7.85, 0);
+      starPointLight.castShadow = true;
+      starPointLight.shadow.mapSize.width = 1024;
+      starPointLight.shadow.mapSize.height = 1024;
+      starPointLight.shadow.bias = -0.0005;
+      scene.add(starPointLight);
+
+      const innerWarmLight = new THREE.PointLight(0xf59e0b, 1.35, 11);
+      innerWarmLight.position.set(0, 3.6, 0);
+      scene.add(innerWarmLight);
+
+      const moonLight = new THREE.DirectionalLight(0xdbeafe, 1.25);
+      moonLight.position.set(9, 16, 11);
+      moonLight.castShadow = true;
+      moonLight.shadow.mapSize.width = 2048;
+      moonLight.shadow.mapSize.height = 2048;
+      moonLight.shadow.camera.near = 1;
+      moonLight.shadow.camera.far = 45;
+      const d = 10;
+      moonLight.shadow.camera.left = -d;
+      moonLight.shadow.camera.right = d;
+      moonLight.shadow.camera.top = d;
+      moonLight.shadow.camera.bottom = -d;
+      moonLight.shadow.bias = -0.0004;
+      scene.add(moonLight);
+
+      const rimLight = new THREE.DirectionalLight(0xfbbf24, 0.45);
+      rimLight.position.set(-10, 6, -9);
+      scene.add(rimLight);
+    }
+
+    function buildEnvironment() {
+      const groundGeo = new THREE.CircleGeometry(24, 96, 0, Math.PI * 2);
+      const posAttr = groundGeo.attributes.position;
+      for (let i = 0; i < posAttr.count; i++) {
+        const x = posAttr.getX(i);
+        const y = posAttr.getY(i);
+        const dist = Math.hypot(x, y);
+        const mound = Math.exp(-dist * dist * 0.08) * 0.28;
+        const ripples = Math.sin(x * 0.55) * Math.cos(y * 0.55) * 0.09 + Math.sin(dist * 1.1) * 0.04;
+        posAttr.setZ(i, mound + ripples * Math.min(1, dist * 0.35));
+      }
+      groundGeo.computeVertexNormals();
+
+      const snowBump = createSnowNormalBumpTexture();
+      const groundMat = new THREE.MeshStandardMaterial({
+        color: 0xeaf2ff,
+        roughness: 0.78,
+        metalness: 0.06,
+        bumpMap: snowBump,
+        bumpScale: 0.025
+      });
+
+      const ground = new THREE.Mesh(groundGeo, groundMat);
+      ground.rotation.x = -Math.PI / 2;
+      ground.receiveShadow = true;
+      scene.add(ground);
+
+      const ringGeo = new THREE.RingGeometry(2.85, 3.02, 72);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: 0xfde047,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.32
+      });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.y = 0.08;
+      scene.add(ring);
+
+      const giftConfigs = [
+        { pos: [-1.45, 0.44, 1.25], size: [0.76, 0.72, 0.76], color: 0xb91c1c, ribbon: 0xfacc15, rot: 0.42 },
+        { pos: [1.55, 0.38, 1.15], size: [0.64, 0.62, 0.64], color: 0x1d4ed8, ribbon: 0xf8fafc, rot: -0.35 },
+        { pos: [0.32, 0.34, 1.82], size: [0.54, 0.52, 0.54], color: 0x047857, ribbon: 0xfbbf24, rot: 0.22 },
+        { pos: [-1.18, 0.36, -1.35], size: [0.6, 0.58, 0.6], color: 0xb45309, ribbon: 0xfef08a, rot: 0.78 },
+        { pos: [1.22, 0.32, -1.28], size: [0.52, 0.5, 0.52], color: 0x7e22ce, ribbon: 0xfde047, rot: -0.6 }
+      ];
+
+      giftConfigs.forEach(g => {
+        const boxGroup = new THREE.Group();
+        const boxGeo = new THREE.BoxGeometry(...g.size);
+        const boxMat = new THREE.MeshStandardMaterial({
+          color: g.color,
+          roughness: 0.35,
+          metalness: 0.15
+        });
+        const box = new THREE.Mesh(boxGeo, boxMat);
+        box.castShadow = true;
+        box.receiveShadow = true;
+        boxGroup.add(box);
+
+        const ribMat = new THREE.MeshStandardMaterial({
+          color: g.ribbon,
+          metalness: 0.65,
+          roughness: 0.2
+        });
+        const rib1 = new THREE.Mesh(new THREE.BoxGeometry(g.size[0] + 0.025, g.size[1] + 0.025, 0.09), ribMat);
+        const rib2 = new THREE.Mesh(new THREE.BoxGeometry(0.09, g.size[1] + 0.025, g.size[2] + 0.025), ribMat);
+        const bowLoop1 = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.022, 8, 16), ribMat);
+        bowLoop1.position.set(-0.07, g.size[1] * 0.5 + 0.05, 0);
+        bowLoop1.rotation.y = 0.4;
+        const bowLoop2 = bowLoop1.clone();
+        bowLoop2.position.x = 0.07;
+        bowLoop2.rotation.y = -0.4;
+
+        boxGroup.add(rib1, rib2, bowLoop1, bowLoop2);
+        boxGroup.position.set(...g.pos);
+        boxGroup.rotation.y = g.rot;
+        scene.add(boxGroup);
+      });
+    }
+
+    function buildRealisticChristmasTree() {
+      treeGroup = new THREE.Group();
+      scene.add(treeGroup);
+
+      const barkTexture = createBarkTexture();
+      const barkMat = new THREE.MeshStandardMaterial({
+        map: barkTexture,
+        bumpMap: barkTexture,
+        bumpScale: 0.04,
+        color: 0x5c3a21,
+        roughness: 0.92,
+        metalness: 0.02
+      });
+
+      const trunkGeo = new THREE.CylinderGeometry(0.06, 0.44, 7.35, 20, 12);
+      const trunkPos = trunkGeo.attributes.position;
+      for (let i = 0; i < trunkPos.count; i++) {
+        const y = trunkPos.getY(i);
+        trunkPos.setX(i, trunkPos.getX(i) + Math.sin(y * 0.9) * 0.03);
+      }
+      trunkGeo.computeVertexNormals();
+      const trunk = new THREE.Mesh(trunkGeo, barkMat);
+      trunk.position.y = 3.67;
+      trunk.castShadow = true;
+      trunk.receiveShadow = true;
+      treeGroup.add(trunk);
+
+      const needleTransforms = [];
+      const branchGeometries = [];
+
+      const totalTiers = 22;
+      const treeBaseY = 0.95;
+      const treeTopY = 7.05;
+
+      for (let tier = 0; tier < totalTiers; tier++) {
+        const t = tier / (totalTiers - 1);
+        const tierY = treeBaseY + t * (treeTopY - treeBaseY);
+
+        const maxTierRadius = 2.85 * Math.pow(1 - t, 0.82) + 0.16;
+        const branchesInTier = Math.max(5, Math.round(14 * (1 - t * 0.62)));
+
+        for (let b = 0; b < branchesInTier; b++) {
+          const baseAngle = (b / branchesInTier) * Math.PI * 2 + tier * 0.68 + (Math.random() - 0.5) * 0.22;
+          const branchLen = maxTierRadius * (0.86 + Math.random() * 0.24);
+
+          const p0 = new THREE.Vector3(0, tierY, 0);
+          const droop = -0.26 * (1 - t * 0.65);
+          const p1 = new THREE.Vector3(
+            Math.cos(baseAngle) * branchLen * 0.52,
+            tierY + droop * 0.75,
+            Math.sin(baseAngle) * branchLen * 0.52
+          );
+          const p2 = new THREE.Vector3(
+            Math.cos(baseAngle) * branchLen,
+            tierY + droop + 0.06,
+            Math.sin(baseAngle) * branchLen
+          );
+
+          const curve = new THREE.QuadraticBezierCurve3(p0, p1, p2);
+          const branchRadius = Math.max(0.012, 0.055 * (1 - t * 0.7));
+          const tubeGeo = new THREE.TubeGeometry(curve, 6, branchRadius, 5, false);
+          branchGeometries.push(tubeGeo);
+
+          const stepsAlongBranch = Math.max(4, Math.round(branchLen * 7.5));
+          for (let s = 1; s <= stepsAlongBranch; s++) {
+            const u = s / stepsAlongBranch;
+            const pt = curve.getPoint(u);
+            const tangent = curve.getTangent(u);
+
+            const subOffsets = [
+              { yaw: 0, pitch: 0.12, scale: 1.0 },
+              { yaw: 0.68, pitch: 0.05, scale: 0.85 },
+              { yaw: -0.68, pitch: 0.05, scale: 0.85 }
+            ];
+
+            subOffsets.forEach(sub => {
+              const dummy = new THREE.Object3D();
+              dummy.position.copy(pt);
+
+              const dir = tangent.clone();
+              dir.applyAxisAngle(new THREE.Vector3(0, 1, 0), sub.yaw + (Math.random() - 0.5) * 0.25);
+              dir.y += sub.pitch + (Math.random() - 0.5) * 0.15;
+              dir.normalize();
+
+              dummy.lookAt(pt.clone().add(dir));
+              dummy.rotateZ(Math.random() * Math.PI * 2);
+
+              const needleScale = (0.65 + (1 - t) * 0.45) * (0.7 + (1 - u * 0.35) * 0.45) * sub.scale;
+              dummy.scale.set(needleScale, needleScale, needleScale * (0.85 + Math.random() * 0.35));
+              dummy.updateMatrix();
+
+              const color = new THREE.Color();
+              const isSnowDusted = Math.random() < (0.18 + u * 0.16) && dir.y > -0.15;
+              if (isSnowDusted) {
+                color.setHSL(0.36 + Math.random() * 0.04, 0.32, 0.68 + Math.random() * 0.18);
+              } else {
+                const hue = 0.34 + (Math.random() - 0.5) * 0.045;
+                const sat = 0.58 + u * 0.18;
+                const light = 0.14 + u * 0.16 + Math.random() * 0.06;
+                color.setHSL(hue, sat, light);
+              }
+
+              needleTransforms.push({ matrix: dummy.matrix.clone(), color });
+            });
+          }
+        }
+      }
+
+      branchGeometries.forEach(g => {
+        const m = new THREE.Mesh(g, barkMat);
+        treeGroup.add(m);
+      });
+
+      const clusterGeo = createPineNeedleClusterGeometry();
+      const needleMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        roughness: 0.62,
+        metalness: 0.05,
+        side: THREE.DoubleSide
+      });
+
+      const instancedNeedles = new THREE.InstancedMesh(
+        clusterGeo,
+        needleMat,
+        needleTransforms.length
+      );
+      instancedNeedles.castShadow = true;
+      instancedNeedles.receiveShadow = true;
+
+      needleTransforms.forEach((item, idx) => {
+        instancedNeedles.setMatrixAt(idx, item.matrix);
+        instancedNeedles.setColorAt(idx, item.color);
+      });
+      instancedNeedles.instanceMatrix.needsUpdate = true;
+      if (instancedNeedles.instanceColor) instancedNeedles.instanceColor.needsUpdate = true;
+      treeGroup.add(instancedNeedles);
+
+      buildFairyLightsGarland();
+      buildTreeOrnaments();
+      buildApexCrystalStar();
+    }
+
+    function createPineNeedleClusterGeometry() {
+      const needlesCount = 14;
+      const positions = [];
+      const normals = [];
+
+      for (let i = 0; i < needlesCount; i++) {
+        const ring = i < 7 ? 0 : 1;
+        const angle = (i / (ring === 0 ? 7 : 7)) * Math.PI * 2 + ring * 0.45;
+        const spread = ring === 0 ? 0.16 : 0.26;
+        const len = ring === 0 ? 0.36 : 0.30;
+        const width = 0.022;
+
+        const baseZ = ring * 0.08;
+        const tipX = Math.cos(angle) * spread;
+        const tipY = Math.sin(angle) * spread;
+        const tipZ = baseZ + len;
+
+        const px = -Math.sin(angle) * width;
+        const py = Math.cos(angle) * width;
+
+        positions.push(-px, -py, baseZ, px, py, baseZ, tipX, tipY, tipZ);
+
+        const nx = Math.cos(angle) * 0.4;
+        const ny = Math.sin(angle) * 0.4;
+        const nz = 0.85;
+        for (let k = 0; k < 3; k++) normals.push(nx, ny, nz);
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+      geo.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
+      return geo;
+    }
+
+    function buildFairyLightsGarland() {
+      const bulbCount = 165;
+      const curvePoints = [];
+      fairyLightData = [];
+
+      for (let i = 0; i <= bulbCount; i++) {
+        const t = i / bulbCount;
+        const y = 1.05 + t * 5.85;
+        const r = 2.86 * Math.pow(1 - t, 0.82) + 0.16;
+        const angle = t * Math.PI * 13;
+        curvePoints.push(new THREE.Vector3(Math.cos(angle) * r, y, Math.sin(angle) * r));
+      }
+
+      const wireCurve = new THREE.CatmullRomCurve3(curvePoints);
+      const wireGeo = new THREE.TubeGeometry(wireCurve, 220, 0.012, 4, false);
+      const wireMat = new THREE.MeshStandardMaterial({ color: 0x0f291e, roughness: 0.8 });
+      treeGroup.add(new THREE.Mesh(wireGeo, wireMat));
+
+      const bulbGeo = new THREE.SphereGeometry(0.048, 10, 10);
+      const bulbMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      fairyLightsMesh = new THREE.InstancedMesh(bulbGeo, bulbMat, bulbCount);
+
+      const ledPalette = [
+        new THREE.Color(2.4, 1.9, 0.75),
+        new THREE.Color(2.3, 0.45, 0.45),
+        new THREE.Color(0.55, 1.8, 2.4),
+        new THREE.Color(2.4, 1.45, 0.35)
+      ];
+
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < bulbCount; i++) {
+        const pt = curvePoints[i];
+        dummy.position.copy(pt);
+        dummy.updateMatrix();
+        fairyLightsMesh.setMatrixAt(i, dummy.matrix);
+
+        const baseColor = ledPalette[i % ledPalette.length].clone();
+        fairyLightsMesh.setColorAt(i, baseColor);
+        fairyLightData.push({
+          baseColor,
+          phase: i * 0.65,
+          speed: 2.2 + (i % 5) * 0.45
+        });
+      }
+      fairyLightsMesh.instanceMatrix.needsUpdate = true;
+      if (fairyLightsMesh.instanceColor) fairyLightsMesh.instanceColor.needsUpdate = true;
+      treeGroup.add(fairyLightsMesh);
+    }
+
+    function buildTreeOrnaments() {
+      const baubleGeo = new THREE.SphereGeometry(0.135, 24, 24);
+      const capGeo = new THREE.CylinderGeometry(0.032, 0.038, 0.045, 12);
+      const capMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.9, roughness: 0.2 });
+
+      const ornamentStyles = [
+        { color: 0xdc2626, metalness: 0.85, roughness: 0.14 },
+        { color: 0xf59e0b, metalness: 0.92, roughness: 0.12 },
+        { color: 0xe2e8f0, metalness: 0.95, roughness: 0.10 },
+        { color: 0x0284c7, metalness: 0.82, roughness: 0.16 }
+      ];
+
+      const count = 34;
+      for (let i = 0; i < count; i++) {
+        const t = (i + 0.4) / count;
+        const y = 1.2 + t * 5.35;
+        const r = 2.75 * Math.pow(1 - t, 0.82) + 0.06;
+        const angle = i * 2.39996 + 1.1;
+
+        const style = ornamentStyles[i % ornamentStyles.length];
+        const mat = new THREE.MeshStandardMaterial({
+          color: style.color,
+          metalness: style.metalness,
+          roughness: style.roughness
+        });
+
+        const orbGroup = new THREE.Group();
+        const sphere = new THREE.Mesh(baubleGeo, mat);
+        sphere.castShadow = true;
+        const cap = new THREE.Mesh(capGeo, capMat);
+        cap.position.y = 0.14;
+        orbGroup.add(sphere, cap);
+
+        orbGroup.position.set(Math.cos(angle) * r, y, Math.sin(angle) * r);
+        treeGroup.add(orbGroup);
+      }
+    }
+
+    function buildApexCrystalStar() {
+      const starShape = new THREE.Shape();
+      const outerRadius = 0.62;
+      const innerRadius = 0.25;
+      for (let i = 0; i < 10; i++) {
+        const radius = i % 2 === 0 ? outerRadius : innerRadius;
+        const angle = (i * Math.PI) / 5 + Math.PI / 2;
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+        if (i === 0) starShape.moveTo(x, y);
+        else starShape.lineTo(x, y);
+      }
+      starShape.closePath();
+
+      const extrudeSettings = {
+        depth: 0.14,
+        bevelEnabled: true,
+        bevelSegments: 3,
+        steps: 1,
+        bevelSize: 0.06,
+        bevelThickness: 0.06
+      };
+
+      const starGeo = new THREE.ExtrudeGeometry(starShape, extrudeSettings);
+      starGeo.center();
+
+      const starMat = new THREE.MeshStandardMaterial({
+        color: 0xfef08a,
+        emissive: 0xffb703,
+        emissiveIntensity: 1.85,
+        metalness: 0.85,
+        roughness: 0.12
+      });
+
+      starMesh = new THREE.Mesh(starGeo, starMat);
+      starMesh.position.set(0, 7.55, 0);
+      treeGroup.add(starMesh);
+
+      const haloGeo = new THREE.SphereGeometry(0.85, 20, 20);
+      const haloMat = new THREE.MeshBasicMaterial({
+        color: 0xfde047,
+        transparent: true,
+        opacity: 0.25,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      starHalo = new THREE.Mesh(haloGeo, haloMat);
+      starHalo.position.copy(starMesh.position);
+      treeGroup.add(starHalo);
+    }
+
+    function createGoldenBellMesh() {
+      const bellGroup = new THREE.Group();
+
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xffd700,
+        emissive: 0xd97706,
+        emissiveIntensity: 0.42,
+        metalness: 0.9,
+        roughness: 0.16
+      });
+
+      const points = [
+        new THREE.Vector2(0.0, 0.25),
+        new THREE.Vector2(0.10, 0.23),
+        new THREE.Vector2(0.14, 0.15),
+        new THREE.Vector2(0.155, 0.13),
+        new THREE.Vector2(0.15, 0.10),
+        new THREE.Vector2(0.185, 0.0),
+        new THREE.Vector2(0.25, -0.14),
+        new THREE.Vector2(0.275, -0.185),
+        new THREE.Vector2(0.23, -0.185)
+      ];
+      const bodyGeo = new THREE.LatheGeometry(points, 32);
+      const bodyMesh = new THREE.Mesh(bodyGeo, goldMat);
+      bodyMesh.castShadow = true;
+      bellGroup.add(bodyMesh);
+
+      const cordGeo = new THREE.CylinderGeometry(0.008, 0.008, 0.24, 8);
+      const cordMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, metalness: 0.5, roughness: 0.4 });
+      const cordMesh = new THREE.Mesh(cordGeo, cordMat);
+      cordMesh.position.y = 0.37;
+      bellGroup.add(cordMesh);
+
+      const ringGeo = new THREE.TorusGeometry(0.055, 0.018, 12, 24);
+      const ringMesh = new THREE.Mesh(ringGeo, goldMat);
+      ringMesh.position.y = 0.27;
+      bellGroup.add(ringMesh);
+
+      const bowMat = new THREE.MeshStandardMaterial({
+        color: 0xb91c1c,
+        roughness: 0.38,
+        metalness: 0.15
+      });
+      const bowKnot = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 12), bowMat);
+      bowKnot.position.set(0, 0.24, 0.065);
+      const bowWingL = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.018, 8, 16), bowMat);
+      bowWingL.position.set(-0.05, 0.25, 0.06);
+      bowWingL.rotation.y = 0.35;
+      const bowWingR = bowWingL.clone();
+      bowWingR.position.x = 0.05;
+      bowWingR.rotation.y = -0.35;
+      bellGroup.add(bowKnot, bowWingL, bowWingR);
+
+      const clapperGeo = new THREE.SphereGeometry(0.068, 16, 16);
+      const clapperMat = new THREE.MeshStandardMaterial({
+        color: 0xf59e0b,
+        metalness: 0.92,
+        roughness: 0.18
+      });
+      const clapper = new THREE.Mesh(clapperGeo, clapperMat);
+      clapper.position.y = -0.185;
+      bellGroup.add(clapper);
+
+      const hitGeo = new THREE.SphereGeometry(0.45, 12, 12);
+      const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+      const hitMesh = new THREE.Mesh(hitGeo, hitMat);
+      bellGroup.add(hitMesh);
+
+      return { bellGroup, bodyMesh, hitMesh };
+    }
+
+    function rebuildBellsOnTree() {
+      if (bellsGroup) {
+        scene.remove(bellsGroup);
+      }
+      bellsGroup = new THREE.Group();
+      scene.add(bellsGroup);
+
+      const labelsLayer = document.getElementById("labels-layer");
+      labelsLayer.innerHTML = "";
+      bellMeshes = [];
+
+      const count = bellsData.length;
+      document.getElementById("bell-count-badge").textContent = count;
+
+      bellsData.forEach((item, index) => {
+        const { bellGroup, bodyMesh, hitMesh } = createGoldenBellMesh();
+
+        const t = count <= 1 ? 0.5 : index / (count - 1);
+        const y = 1.65 + t * 4.45;
+        const radius = 2.86 * Math.pow(1 - t * 0.88, 0.82) + 0.22;
+        const angle = index * 2.399963 + 0.35;
+
+        const x = Math.cos(angle) * radius;
+        const z = Math.sin(angle) * radius;
+
+        bellGroup.position.set(x, y, z);
+        bellGroup.lookAt(x * 2, y - 0.22, z * 2);
+
+        hitMesh.userData = { bellIndex: index };
+        bellsGroup.add(bellGroup);
+
+        const tag = document.createElement("button");
+        tag.type = "button";
+        tag.className = "bell-tag";
+        tag.innerHTML = `<span class="bell-dot"></span><span>🔔 ${escapeHtml(item.name)}</span>`;
+        tag.addEventListener("click", (e) => {
+          e.stopPropagation();
+          focusAndOpenBell(index);
+        });
+        tag.addEventListener("mouseenter", () => {
+          bodyMesh.material.emissiveIntensity = 1.15;
+        });
+        tag.addEventListener("mouseleave", () => {
+          bodyMesh.material.emissiveIntensity = 0.42;
+        });
+
+        labelsLayer.appendChild(tag);
+
+        bellMeshes.push({
+          group: bellGroup,
+          bodyMesh,
+          hitMesh,
+          labelEl: tag,
+          data: item,
+          baseY: y,
+          phase: index * 1.15
+        });
+      });
+    }
+
+    function buildMultiLayerSnow() {
+      snowLayers = [];
+
+      const snowCanvas = document.createElement("canvas");
+      snowCanvas.width = 64;
+      snowCanvas.height = 64;
+      const ctx = snowCanvas.getContext("2d");
+      const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, "rgba(255,255,255,1)");
+      grad.addColorStop(0.45, "rgba(235,245,255,0.75)");
+      grad.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 64, 64);
+      const snowTex = new THREE.CanvasTexture(snowCanvas);
+
+      const layerConfigs = [
+        { count: 750, size: 0.14, speedMin: 0.012, speedMax: 0.024, opacity: 0.65, range: 38 },
+        { count: 450, size: 0.28, speedMin: 0.022, speedMax: 0.042, opacity: 0.88, range: 28 }
+      ];
+
+      layerConfigs.forEach(cfg => {
+        const geo = new THREE.BufferGeometry();
+        const positions = new Float32Array(cfg.count * 3);
+        const velocities = new Float32Array(cfg.count);
+
+        for (let i = 0; i < cfg.count; i++) {
+          positions[i * 3] = (Math.random() - 0.5) * cfg.range;
+          positions[i * 3 + 1] = Math.random() * 21;
+          positions[i * 3 + 2] = (Math.random() - 0.5) * cfg.range;
+          velocities[i] = cfg.speedMin + Math.random() * (cfg.speedMax - cfg.speedMin);
+        }
+
+        geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+        geo.userData = { velocities, range: cfg.range };
+
+        const mat = new THREE.PointsMaterial({
+          size: cfg.size,
+          map: snowTex,
+          transparent: true,
+          opacity: cfg.opacity,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        });
+
+        const points = new THREE.Points(geo, mat);
+        scene.add(points);
+        snowLayers.push(points);
+      });
+    }
+
+    function buildMilkyWaySky() {
+      const count = 950;
+      const geo = new THREE.BufferGeometry();
+      const pos = new Float32Array(count * 3);
+      const colors = new Float32Array(count * 3);
+
+      for (let i = 0; i < count; i++) {
+        const r = 42 + Math.random() * 45;
+        const theta = Math.random() * Math.PI * 2;
+        const isMilkyWay = i < count * 0.4;
+        const phi = isMilkyWay
+          ? Math.PI * 0.28 + (Math.random() - 0.5) * 0.16
+          : Math.random() * Math.PI * 0.49;
+
+        const x = r * Math.sin(phi) * Math.cos(theta);
+        const y = r * Math.cos(phi) + 3;
+        const z = r * Math.sin(phi) * Math.sin(theta);
+
+        pos[i * 3] = x;
+        pos[i * 3 + 1] = y;
+        pos[i * 3 + 2] = z;
+
+        const c = new THREE.Color();
+        if (Math.random() > 0.75) {
+          c.setHex(0xfef08a);
+        } else {
+          c.setHex(0xdbeafe);
+        }
+        colors[i * 3] = c.r;
+        colors[i * 3 + 1] = c.g;
+        colors[i * 3 + 2] = c.b;
+      }
+
+      geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+
+      const mat = new THREE.PointsMaterial({
+        size: 0.26,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.8
+      });
+      scene.add(new THREE.Points(geo, mat));
+    }
+
+    let downPos = { x: 0, y: 0 };
+
+    function onPointerDown(event) {
+      downPos.x = event.clientX;
+      downPos.y = event.clientY;
+    }
+
+    function onPointerUp(event) {
+      const dist = Math.hypot(event.clientX - downPos.x, event.clientY - downPos.y);
+      if (dist > 6) return;
+
+      updatePointerCoords(event);
+      raycaster.setFromCamera(pointer, camera);
+      const hitMeshes = bellMeshes.map(b => b.hitMesh);
+      const intersects = raycaster.intersectObjects(hitMeshes, false);
+
+      if (intersects.length > 0) {
+        const idx = intersects[0].object.userData.bellIndex;
+        focusAndOpenBell(idx);
+      }
+    }
+
+    function onPointerMove(event) {
+      updatePointerCoords(event);
+      raycaster.setFromCamera(pointer, camera);
+      const hitMeshes = bellMeshes.map(b => b.hitMesh);
+      const intersects = raycaster.intersectObjects(hitMeshes, false);
+
+      if (hoveredBell) {
+        hoveredBell.bodyMesh.material.emissiveIntensity = 0.42;
+        hoveredBell.labelEl.classList.remove("active-hover");
+        hoveredBell = null;
+        document.getElementById("canvas-container").style.cursor = "grab";
+      }
+
+      if (intersects.length > 0) {
+        const idx = intersects[0].object.userData.bellIndex;
+        hoveredBell = bellMeshes[idx];
+        hoveredBell.bodyMesh.material.emissiveIntensity = 1.2;
+        hoveredBell.labelEl.classList.add("active-hover");
+        document.getElementById("canvas-container").style.cursor = "pointer";
+      }
+    }
+
+    function updatePointerCoords(event) {
+      pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
+    }
+
+    function onWindowResize() {
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(pixelRatio);
+      if (composer) {
+        composer.setSize(window.innerWidth * pixelRatio, window.innerHeight * pixelRatio);
+      }
+      if (bloomPass) {
+        bloomPass.setSize(window.innerWidth * pixelRatio, window.innerHeight * pixelRatio);
+      }
+    }
+
+    const clock = new THREE.Clock();
+    const tempVec = new THREE.Vector3();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const elapsed = clock.getElapsedTime();
+
+      if (starMesh) {
+        starMesh.rotation.y = elapsed * 0.95;
+      }
+      if (starHalo) {
+        const s = 1 + Math.sin(elapsed * 2.8) * 0.14;
+        starHalo.scale.set(s, s, s);
+      }
+
+      if (fairyLightsMesh && fairyLightData.length > 0) {
+        const tempColor = new THREE.Color();
+        for (let i = 0; i < fairyLightData.length; i++) {
+          const item = fairyLightData[i];
+          const pulse = 0.72 + 0.35 * Math.sin(elapsed * item.speed + item.phase);
+          tempColor.copy(item.baseColor).multiplyScalar(pulse);
+          fairyLightsMesh.setColorAt(i, tempColor);
+        }
+        if (fairyLightsMesh.instanceColor) fairyLightsMesh.instanceColor.needsUpdate = true;
+      }
+
+      if (snowLayers.length > 0 && snowEnabled) {
+        snowLayers.forEach((layer, layerIdx) => {
+          const posAttr = layer.geometry.attributes.position;
+          const vels = layer.geometry.userData.velocities;
+          const range = layer.geometry.userData.range;
+          const windStrength = layerIdx === 1 ? 0.008 : 0.004;
+
+          for (let i = 0; i < posAttr.count; i++) {
+            let y = posAttr.getY(i) - vels[i];
+            let x = posAttr.getX(i) + Math.sin(elapsed * 0.9 + i * 0.3) * windStrength;
+            let z = posAttr.getZ(i) + Math.cos(elapsed * 0.7 + i * 0.2) * (windStrength * 0.6);
+            if (y < 0) {
+              y = 20.5;
+              x = (Math.random() - 0.5) * range;
+              z = (Math.random() - 0.5) * range;
+            }
+            posAttr.setXYZ(i, x, y, z);
+          }
+          posAttr.needsUpdate = true;
+        });
+      }
+
+      if (cameraFocusTarget) {
+        camera.position.lerp(cameraFocusTarget, 0.065);
+        controls.target.lerp(controlsTargetGoal, 0.085);
+        if (camera.position.distanceTo(cameraFocusTarget) < 0.08) {
+          cameraFocusTarget = null;
+        }
+      }
+
+      controls.update();
+
+      const projectedLabels = [];
+      bellMeshes.forEach((b) => {
+        b.group.position.y = b.baseY + Math.sin(elapsed * 2.1 + b.phase) * 0.038;
+        b.group.rotation.z = Math.sin(elapsed * 2.5 + b.phase) * 0.085;
+
+        tempVec.copy(b.group.position);
+        tempVec.y += 0.38;
+        tempVec.project(camera);
+
+        if (tempVec.z > 1) {
+          b.labelEl.style.opacity = "0";
+          b.labelEl.style.pointerEvents = "none";
+          return;
+        }
+
+        const screenX = (tempVec.x * 0.5 + 0.5) * window.innerWidth;
+        const screenY = (-(tempVec.y * 0.5) + 0.5) * window.innerHeight;
+
+        const distToCam = camera.position.distanceTo(b.group.position);
+        const treeCenterDist = camera.position.distanceTo(new THREE.Vector3(0, b.baseY, 0));
+        const isFrontSide = distToCam < treeCenterDist + 0.65;
+
+        projectedLabels.push({
+          bell: b,
+          x: screenX,
+          y: screenY,
+          dist: distToCam,
+          isFront: isFrontSide
+        });
+      });
+
+      projectedLabels.sort((a, b) => a.dist - b.dist);
+      const placedBoxes = [];
+
+      projectedLabels.forEach((item) => {
+        let finalY = item.y;
+        const boxW = 92;
+        const boxH = 30;
+
+        for (let p of placedBoxes) {
+          if (Math.abs(item.x - p.x) < boxW && Math.abs(finalY - p.y) < boxH) {
+            finalY = p.y - boxH - 4;
+          }
+        }
+        placedBoxes.push({ x: item.x, y: finalY });
+
+        item.bell.labelEl.style.left = `${item.x}px`;
+        item.bell.labelEl.style.top = `${finalY}px`;
+        item.bell.labelEl.style.opacity = item.isFront ? "1" : "0.35";
+        item.bell.labelEl.style.zIndex = item.isFront ? "14" : "4";
+        item.bell.labelEl.style.pointerEvents = "auto";
+      });
+
+      if (composer) {
+        composer.render();
+      } else {
+        renderer.render(scene, camera);
+      }
+    }
+
+    function focusAndOpenBell(index) {
+      const bellItem = bellMeshes[index];
+      if (!bellItem) return;
+
+      selectedBellData = bellItem.data;
+      controls.autoRotate = false;
+
+      playBellChime();
+
+      const bellPos = bellItem.group.position.clone();
+      const radialDir = new THREE.Vector3(bellPos.x, 0, bellPos.z).normalize();
+      cameraFocusTarget = bellPos.clone().add(radialDir.multiplyScalar(5.2));
+      cameraFocusTarget.y = Math.max(2.2, bellPos.y + 0.4);
+      controlsTargetGoal.copy(bellPos);
+
+      openBellModal(selectedBellData);
+    }
+
+    function openBellModal(data) {
+      const modal = document.getElementById("bell-modal");
+      const card = document.getElementById("bell-modal-card");
+
+      document.getElementById("modal-recipient-name").textContent = data.name;
+      document.getElementById("bell-password-input").value = "";
+      document.getElementById("password-error-msg").classList.add("hidden");
+      document.getElementById("password-hint-text").classList.add("hidden");
+
+      document.getElementById("unlock-form").classList.remove("hidden");
+      document.getElementById("unlocked-message-view").classList.add("hidden");
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      requestAnimationFrame(() => {
+        card.classList.remove("scale-95", "opacity-0");
+        card.classList.add("scale-100", "opacity-100");
+        document.getElementById("bell-password-input").focus();
+      });
+    }
+
+    function closeBellModal() {
+      const modal = document.getElementById("bell-modal");
+      const card = document.getElementById("bell-modal-card");
+
+      card.classList.remove("scale-100", "opacity-100");
+      card.classList.add("scale-95", "opacity-0");
+
+      setTimeout(() => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        controlsTargetGoal.set(0, 3.3, 0);
+        controls.autoRotate = true;
+      }, 200);
+    }
+
+    function handleUnlockMessage(event) {
+      event.preventDefault();
+      if (!selectedBellData) return;
+
+      const inputEl = document.getElementById("bell-password-input");
+      const entered = inputEl.value.trim();
+      const errorEl = document.getElementById("password-error-msg");
+
+      if (entered === selectedBellData.password) {
+        errorEl.classList.add("hidden");
+        document.getElementById("secret-message-body").textContent = selectedBellData.message;
+        document.getElementById("unlock-form").classList.add("hidden");
+        document.getElementById("unlocked-message-view").classList.remove("hidden");
+        playSuccessSparkle();
+        launchCelebrationConfetti();
+      } else {
+        errorEl.classList.remove("hidden");
+        inputEl.classList.remove("animate-shake");
+        void inputEl.offsetWidth;
+        inputEl.classList.add("animate-shake");
+        inputEl.select();
+      }
+    }
+
+    function showPasswordHint() {
+      if (!selectedBellData) return;
+      const hintEl = document.getElementById("password-hint-text");
+      hintEl.textContent = selectedBellData.hint
+        ? `💡 Gợi ý: ${selectedBellData.hint}`
+        : `💡 Gợi ý: Liên hệ Qag để nhận mật khẩu nhé!`;
+      hintEl.classList.remove("hidden");
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === "password") {
+        input.type = "text";
+        btn.textContent = "🙈";
+      } else {
+        input.type = "password";
+        btn.textContent = "👁️";
+      }
+    }
+
+    function openDirectoryModal() {
+      const modal = document.getElementById("directory-modal");
+      document.getElementById("search-bell-input").value = "";
+      renderDirectoryList("");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeDirectoryModal() {
+      const modal = document.getElementById("directory-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function renderDirectoryList(filterText) {
+      const container = document.getElementById("directory-list");
+      const query = filterText.trim().toLowerCase();
+
+      const filtered = bellsData
+        .map((item, idx) => ({ ...item, originalIndex: idx }))
+        .filter(item => item.name.toLowerCase().includes(query));
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="text-center text-xs text-slate-400 py-6">Không tìm thấy tên nào khớp với "${escapeHtml(filterText)}"</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <button
+          type="button"
+          onclick="selectBellFromDirectory(${item.originalIndex})"
+          class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-white/5 hover:bg-amber-400/20 border border-white/10 hover:border-amber-400/40 text-left transition group"
+        >
+          <div class="flex items-center gap-3">
+            <span class="text-lg">🔔</span>
+            <span class="font-semibold text-sm text-slate-100 group-hover:text-amber-200">${escapeHtml(item.name)}</span>
+          </div>
+          <span class="text-xs text-amber-300/80 group-hover:translate-x-0.5 transition">Mở →</span>
+        </button>
+      `).join("");
+    }
+
+    function selectBellFromDirectory(index) {
+      closeDirectoryModal();
+      focusAndOpenBell(index);
+    }
+
+    let isAdminUnlocked = false;
+
+    function openAdminAuthModal() {
+      const modal = document.getElementById("admin-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      if (isAdminUnlocked) {
+        showAdminDashboard();
+      } else {
+        document.getElementById("admin-login-view").classList.remove("hidden");
+        document.getElementById("admin-dashboard-view").classList.add("hidden");
+        document.getElementById("admin-pin-input").value = "";
+        document.getElementById("admin-pin-error").classList.add("hidden");
+        setTimeout(() => document.getElementById("admin-pin-input").focus(), 100);
+      }
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById("admin-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pin = document.getElementById("admin-pin-input").value.trim();
+      if (pin === ADMIN_PIN) {
+        isAdminUnlocked = true;
+        showAdminDashboard();
+      } else {
+        document.getElementById("admin-pin-error").classList.remove("hidden");
+      }
+    }
+
+    function showAdminDashboard() {
+      document.getElementById("admin-login-view").classList.add("hidden");
+      document.getElementById("admin-dashboard-view").classList.remove("hidden");
+      document.getElementById("admin-dashboard-view").classList.add("flex");
+      resetAdminForm();
+      renderAdminBellsList();
+    }
+
+    function renderAdminBellsList() {
+      const listEl = document.getElementById("admin-bells-list");
+      document.getElementById("admin-total-count").textContent = bellsData.length;
+
+      if (bellsData.length === 0) {
+        listEl.innerHTML = `<p class="text-center text-xs text-slate-400 py-6">Chưa có quả chuông nào. Hãy thêm ở khung bên trên!</p>`;
+        return;
+      }
+
+      listEl.innerHTML = bellsData.map((item, idx) => `
+        <div class="p-3 rounded-xl bg-slate-900/90 border border-white/10 flex items-start justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-bold text-sm text-amber-300">🔔 ${escapeHtml(item.name)}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-white/10 text-slate-300 font-mono">MK: ${escapeHtml(item.password)}</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-1 line-clamp-2">${escapeHtml(item.message)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="editBellItem(${idx})" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-xs font-medium transition">
+              Sửa
+            </button>
+            <button type="button" onclick="deleteBellItem(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-medium transition">
+              Xóa
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function saveBellItem(e) {
+      e.preventDefault();
+      const editId = document.getElementById("edit-bell-id").value;
+      const name = document.getElementById("input-bell-name").value.trim();
+      const password = document.getElementById("input-bell-pass").value.trim();
+      const message = document.getElementById("input-bell-msg").value.trim();
+
+      if (!name || !password || !message) return;
+
+      if (editId) {
+        const idx = bellsData.findIndex(b => b.id === editId);
+        if (idx !== -1) {
+          bellsData[idx] = {
+            ...bellsData[idx],
+            name,
+            password,
+            hint: "Mật khẩu riêng do Qag cung cấp",
+            message
+          };
+          showToast(`Đã cập nhật chuông của ${name}!`, "✅");
+        }
+      } else {
+        bellsData.push({
+          id: "bell-" + Date.now(),
+          name,
+          password,
+          hint: "Mật khẩu riêng do Qag cung cấp",
+          message
+        });
+        showToast(`Đã treo chuông cho ${name} lên cây!`, "🔔");
+      }
+
+      persistBellsData();
+      rebuildBellsOnTree();
+      renderAdminBellsList();
+      resetAdminForm();
+    }
+
+    function editBellItem(index) {
+      const item = bellsData[index];
+      if (!item) return;
+      document.getElementById("edit-bell-id").value = item.id;
+      document.getElementById("input-bell-name").value = item.name;
+      document.getElementById("input-bell-pass").value = item.password;
+      document.getElementById("input-bell-msg").value = item.message;
+
+      document.getElementById("btn-save-bell").textContent = "Lưu Thay Đổi";
+      document.getElementById("btn-cancel-edit").classList.remove("hidden");
+    }
+
+    function deleteBellItem(index) {
+      const removed = bellsData[index];
+      if (!removed) return;
+      bellsData.splice(index, 1);
+      persistBellsData();
+      rebuildBellsOnTree();
+      renderAdminBellsList();
+      showToast(`Đã gỡ chuông của ${removed.name}`, "🗑️");
+    }
+
+    function resetAdminForm() {
+      document.getElementById("edit-bell-id").value = "";
+      document.getElementById("input-bell-name").value = "";
+      document.getElementById("input-bell-pass").value = "";
+      document.getElementById("input-bell-msg").value = "";
+      document.getElementById("btn-save-bell").textContent = "+ Thêm Quả Chuông";
+      document.getElementById("btn-cancel-edit").classList.add("hidden");
+    }
+
+    function resetToDefaultData() {
+      bellsData = JSON.parse(JSON.stringify(DEFAULT_BELLS_DATA));
+      persistBellsData();
+      rebuildBellsOnTree();
+      renderAdminBellsList();
+      showToast("Đã khôi phục danh sách mẫu ban đầu!", "🔄");
+    }
+
+    function copyConfigForGitHub() {
+      const codeSnippet = `const DEFAULT_BELLS_DATA = ${JSON.stringify(bellsData, null, 2)};`;
+      const tempArea = document.createElement("textarea");
+      tempArea.value = codeSnippet;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Đã sao chép dữ liệu! Hãy dán thay thế DEFAULT_BELLS_DATA trong file HTML.", "📋");
+      } catch (err) {
+        showToast("Không thể sao chép tự động, vui lòng thử lại.", "⚠️");
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function toggleSnow() {
+      snowEnabled = !snowEnabled;
+      snowLayers.forEach(layer => { layer.visible = snowEnabled; });
+      document.getElementById("snow-label").textContent = snowEnabled ? "Tuyết: Bật" : "Tuyết: Tắt";
+      showToast(snowEnabled ? "Đã bật tuyết rơi ❄️" : "Đã tắt tuyết rơi", "❄️");
+    }
+
+    function launchCelebrationConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const pieces = [];
+      const colors = ["#fde047", "#f59e0b", "#ffffff", "#f87171", "#38bdf8"];
+
+      for (let i = 0; i < 95; i++) {
+        pieces.push({
+          x: canvas.width * 0.5 + (Math.random() - 0.5) * 140,
+          y: canvas.height * 0.45,
+          vx: (Math.random() - 0.5) * 12,
+          vy: -4 - Math.random() * 9,
+          size: 4 + Math.random() * 5,
+          color: colors[i % colors.length],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          alpha: 1
+        });
+      }
+
+      let frame = 0;
+      function stepConfetti() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.26;
+          p.vx *= 0.985;
+          p.rot += p.vRot;
+          if (frame > 55) p.alpha -= 0.022;
+
+          if (p.alpha > 0 && p.y < canvas.height + 30) {
+            active = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size * 0.5, -p.size * 0.3, p.size, p.size * 0.6);
+            ctx.restore();
+          }
+        });
+
+        if (active) {
+          requestAnimationFrame(stepConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(stepConfetti);
+    }
+
+    let audioCtx = null;
+    let masterGain = null;
+    let reverbNode = null;
+    let musicInterval = null;
+    let noteStep = 0;
+    let currentSongIndex = 0;
+
+    const N = {
+      C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392.00, Gs4: 415.30, A4: 440.00, Bb4: 466.16, B4: 493.88,
+      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, Fs5: 739.99, G5: 783.99, A5: 880.00, B5: 987.77,
+      C6: 1046.50
+    };
+
+    const CHRISTMAS_SONGS = [
+      {
+        title: "We Wish You a Merry Christmas ✨",
+        beatMs: 310,
+        steps: [
+          { m: N.D4, b: 1, c: [N.G3] },
+          { m: N.G4, b: 1, c: [N.G3, N.B3, N.D4] },
+          { m: N.G4, b: 0.5 }, { m: N.A4, b: 0.5 }, { m: N.G4, b: 0.5 }, { m: N.Fs4, b: 0.5 },
+          { m: N.E4, b: 1, c: [N.C3, N.G3, N.C4] }, { m: N.E4, b: 1 }, { m: N.E4, b: 1 },
+          { m: N.A4, b: 1, c: [N.A3, N.C4, N.E4] },
+          { m: N.A4, b: 0.5 }, { m: N.B4, b: 0.5 }, { m: N.A4, b: 0.5 }, { m: N.G4, b: 0.5 },
+          { m: N.Fs4, b: 1, c: [N.D3, N.A3, N.D4] }, { m: N.D4, b: 1 }, { m: N.D4, b: 1 },
+          { m: N.B4, b: 1, c: [N.G3, N.B3, N.D4] },
+          { m: N.B4, b: 0.5 }, { m: N.C5, b: 0.5 }, { m: N.B4, b: 0.5 }, { m: N.A4, b: 0.5 },
+          { m: N.G4, b: 1, c: [N.E3, N.G3, N.B3] }, { m: N.E4, b: 1 }, { m: N.D4, b: 0.5 }, { m: N.D4, b: 0.5 },
+          { m: N.E4, b: 1, c: [N.C3, N.G3, N.E4] }, { m: N.A4, b: 1, c: [N.D3, N.A3] }, { m: N.Fs4, b: 1, c: [N.D3, N.Fs4] },
+          { m: N.G4, b: 2.5, c: [N.G3, N.B3, N.D4, N.G4] }, { m: 0, b: 0.5 }
+        ]
+      },
+      {
+        title: "Silent Night (Đêm Thánh Vô Cùng) ❄️",
+        beatMs: 420,
+        steps: [
+          { m: N.G4, b: 1.5, c: [N.C3, N.E3, N.G3] }, { m: N.A4, b: 0.5 }, { m: N.G4, b: 1 },
+          { m: N.E4, b: 3, c: [N.C3, N.G3, N.C4] },
+          { m: N.G4, b: 1.5, c: [N.C3, N.E3, N.G3] }, { m: N.A4, b: 0.5 }, { m: N.G4, b: 1 },
+          { m: N.E4, b: 3, c: [N.C3, N.G3, N.C4] },
+          { m: N.D5, b: 2, c: [N.G3, N.B3, N.D4] }, { m: N.D5, b: 1 },
+          { m: N.B4, b: 3, c: [N.G3, N.D4, N.G4] },
+          { m: N.C5, b: 2, c: [N.C3, N.E3, N.G3] }, { m: N.C5, b: 1 },
+          { m: N.G4, b: 3, c: [N.C3, N.G3, N.C4] },
+          { m: N.A4, b: 2, c: [N.F3, N.A3, N.C4] }, { m: N.A4, b: 1 },
+          { m: N.C5, b: 1.5, c: [N.F3, N.C4] }, { m: N.B4, b: 0.5 }, { m: N.A4, b: 1 },
+          { m: N.G4, b: 1.5, c: [N.C3, N.E3, N.G3] }, { m: N.A4, b: 0.5 }, { m: N.G4, b: 1 },
+          { m: N.E4, b: 3, c: [N.C3, N.G3, N.C4] },
+          { m: N.D5, b: 2, c: [N.G3, N.B3, N.D4] }, { m: N.D5, b: 1 },
+          { m: N.F5, b: 1.5, c: [N.G3, N.D4] }, { m: N.D5, b: 0.5 }, { m: N.B4, b: 1 },
+          { m: N.C5, b: 3, c: [N.C3, N.E3, N.G3, N.C4] },
+          { m: N.E5, b: 2.5, c: [N.C3, N.G3, N.E4] }, { m: 0, b: 0.5 }
+        ]
+      },
+      {
+        title: "Jingle Bells Music Box 🔔",
+        beatMs: 285,
+        steps: [
+          { m: N.E5, b: 1, c: [N.C3, N.G3, N.E4] }, { m: N.E5, b: 1 }, { m: N.E5, b: 2, c: [N.G3, N.C4] },
+          { m: N.E5, b: 1, c: [N.C3, N.G3, N.E4] }, { m: N.E5, b: 1 }, { m: N.E5, b: 2, c: [N.G3, N.C4] },
+          { m: N.E5, b: 1, c: [N.C3, N.G3] }, { m: N.G5, b: 1 }, { m: N.C5, b: 1.5, c: [N.E3, N.G3] }, { m: N.D5, b: 0.5 },
+          { m: N.E5, b: 3.5, c: [N.C3, N.E3, N.G3, N.C4] }, { m: 0, b: 0.5 },
+          { m: N.F5, b: 1, c: [N.F3, N.A3, N.C4] }, { m: N.F5, b: 1 }, { m: N.F5, b: 1.5 }, { m: N.F5, b: 0.5 },
+          { m: N.F5, b: 1, c: [N.C3, N.G3, N.C4] }, { m: N.E5, b: 1 }, { m: N.E5, b: 1 }, { m: N.E5, b: 0.5 }, { m: N.E5, b: 0.5 },
+          { m: N.E5, b: 1, c: [N.G3, N.B3, N.D4] }, { m: N.D5, b: 1 }, { m: N.D5, b: 1 }, { m: N.E5, b: 1 },
+          { m: N.D5, b: 2, c: [N.G3, N.D4] }, { m: N.G5, b: 2, c: [N.G3, N.B3, N.D4] }
+        ]
+      }
+    ];
+
+    function createConcertReverb(ctx) {
+      const rate = ctx.sampleRate;
+      const length = rate * 2.4;
+      const impulse = ctx.createBuffer(2, length, rate);
+      for (let ch = 0; ch < 2; ch++) {
+        const channelData = impulse.getChannelData(ch);
+        for (let i = 0; i < length; i++) {
+          const decay = Math.pow(1 - i / length, 2.6);
+          channelData[i] = (Math.random() * 2 - 1) * decay;
+        }
+      }
+      const convolver = ctx.createConvolver();
+      convolver.buffer = impulse;
+      return convolver;
+    }
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.85;
+
+        reverbNode = createConcertReverb(audioCtx);
+        const reverbWet = audioCtx.createGain();
+        reverbWet.gain.value = 0.34;
+
+        reverbNode.connect(reverbWet);
+        reverbWet.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playMusicBoxCelesta(freq, durationSec, volume = 0.085) {
+      if (!audioCtx || !freq) return;
+      const now = audioCtx.currentTime;
+
+      const oscMain = audioCtx.createOscillator();
+      const gainMain = audioCtx.createGain();
+      oscMain.type = "sine";
+      oscMain.frequency.setValueAtTime(freq, now);
+
+      gainMain.gain.setValueAtTime(0.0001, now);
+      gainMain.gain.linearRampToValueAtTime(volume, now + 0.015);
+      gainMain.gain.exponentialRampToValueAtTime(volume * 0.38, now + 0.22);
+      gainMain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec + 0.65);
+
+      oscMain.connect(gainMain);
+      gainMain.connect(masterGain);
+      gainMain.connect(reverbNode);
+
+      const oscChime = audioCtx.createOscillator();
+      const gainChime = audioCtx.createGain();
+      oscChime.type = "triangle";
+      oscChime.frequency.setValueAtTime(freq * 2, now);
+
+      gainChime.gain.setValueAtTime(0.0001, now);
+      gainChime.gain.linearRampToValueAtTime(volume * 0.26, now + 0.008);
+      gainChime.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+
+      oscChime.connect(gainChime);
+      gainChime.connect(reverbNode);
+
+      const oscSparkle = audioCtx.createOscillator();
+      const gainSparkle = audioCtx.createGain();
+      oscSparkle.type = "sine";
+      oscSparkle.frequency.setValueAtTime(freq * 3, now);
+
+      gainSparkle.gain.setValueAtTime(0.0001, now);
+      gainSparkle.gain.linearRampToValueAtTime(volume * 0.07, now + 0.005);
+      gainSparkle.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+
+      oscSparkle.connect(gainSparkle);
+      gainSparkle.connect(reverbNode);
+
+      const stopTime = now + durationSec + 0.7;
+      oscMain.start(now); oscMain.stop(stopTime);
+      oscChime.start(now); oscChime.stop(now + 0.32);
+      oscSparkle.start(now); oscSparkle.stop(now + 0.18);
+    }
+
+    function playWarmHarmonyPad(chordFreqs, durationSec) {
+      if (!audioCtx || !chordFreqs || chordFreqs.length === 0) return;
+      const now = audioCtx.currentTime;
+
+      chordFreqs.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(650, now);
+
+        const vol = idx === 0 ? 0.042 : 0.024;
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec + 0.85);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+        gain.connect(reverbNode);
+
+        osc.start(now);
+        osc.stop(now + durationSec + 0.9);
+      });
+    }
+
+    function playBellChime() {
+      try {
+        ensureAudioContext();
+        playMusicBoxCelesta(1318.51, 0.5, 0.075);
+        setTimeout(() => playMusicBoxCelesta(1760.00, 0.65, 0.055), 85);
+      } catch (e) {}
+    }
+
+    function playSuccessSparkle() {
+      try {
+        ensureAudioContext();
+        const arpeggio = [N.C5, N.E5, N.G5, N.B5, N.C6];
+        playWarmHarmonyPad([N.C3, N.G3, N.E4], 1.4);
+        arpeggio.forEach((freq, i) => {
+          setTimeout(() => playMusicBoxCelesta(freq, 0.65, 0.085), i * 85);
+        });
+      } catch (e) {}
+    }
+
+    function toggleMusic() {
+      musicPlaying = !musicPlaying;
+      const icon = document.getElementById("music-icon");
+      const label = document.getElementById("music-label");
+      const nextBtn = document.getElementById("btn-next-song");
+
+      if (musicPlaying) {
+        ensureAudioContext();
+        icon.textContent = "🎶";
+        label.textContent = "Đang phát";
+        nextBtn.classList.remove("hidden");
+        noteStep = 0;
+        scheduleNextNote();
+        showToast(`Đang phát: ${CHRISTMAS_SONGS[currentSongIndex].title}`, "🎶");
+      } else {
+        icon.textContent = "🔇";
+        label.textContent = "Hộp Nhạc Noel";
+        nextBtn.classList.add("hidden");
+        clearTimeout(musicInterval);
+        showToast("Đã tắt hộp nhạc Giáng sinh", "🔇");
+      }
+    }
+
+    function switchChristmasSong() {
+      if (!musicPlaying) return;
+      clearTimeout(musicInterval);
+      currentSongIndex = (currentSongIndex + 1) % CHRISTMAS_SONGS.length;
+      noteStep = 0;
+      scheduleNextNote();
+      showToast(`Chuyển bài: ${CHRISTMAS_SONGS[currentSongIndex].title}`, "⏭️");
+    }
+
+    function scheduleNextNote() {
+      if (!musicPlaying) return;
+      const song = CHRISTMAS_SONGS[currentSongIndex];
+      const step = song.steps[noteStep % song.steps.length];
+      const durationSec = (step.b * song.beatMs) / 1000;
+
+      if (step.c) {
+        playWarmHarmonyPad(step.c, durationSec * 1.6);
+      }
+      if (step.m && step.m > 0) {
+        playMusicBoxCelesta(step.m, durationSec * 1.15, 0.088);
+      }
+
+      noteStep++;
+      musicInterval = setTimeout(scheduleNextNote, step.b * song.beatMs);
+    }
+
+    let toastTimer = null;
+    function showToast(msg, icon = "✨") {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-text").textContent = msg;
+      document.getElementById("toast-icon").textContent = icon;
+      box.classList.remove("opacity-0", "-translate-y-2");
+      box.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove("opacity-100", "translate-y-0");
+        box.classList.add("opacity-0", "-translate-y-2");
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.onload = function () {
+      loadBellsData();
+      initThreeJS();
+      animate();
+    };
+  </script>
+</body>
+</html>
