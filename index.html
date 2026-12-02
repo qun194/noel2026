@@ -10,17 +10,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 
   <style>
     :root {
       --gold-primary: #facc15;
-      --gold-glow: rgba(250, 204, 21, 0.55);
+      --gold-glow: rgba(250, 204, 21, 0.5);
     }
 
     * {
@@ -34,7 +28,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 35%, #112240 0%, #070d19 65%, #03060c 100%);
+      background: radial-gradient(circle at 50% 32%, #13294b 0%, #081224 62%, #030711 100%);
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: #f8fafc;
       user-select: none;
@@ -73,27 +67,27 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 9999px;
-      background: rgba(15, 23, 42, 0.84);
+      background: rgba(15, 23, 42, 0.86);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(250, 204, 21, 0.6);
+      border: 1px solid rgba(250, 204, 21, 0.65);
       color: #fef08a;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
       white-space: nowrap;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 10px rgba(250, 204, 21, 0.22);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48), 0 0 10px rgba(250, 204, 21, 0.24);
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, border-color 0.2s, opacity 0.25s;
     }
 
     .bell-tag:hover, .bell-tag.active-hover {
-      transform: translate(-50%, -112%) scale(1.14);
+      transform: translate(-50%, -115%) scale(1.15);
       background: rgba(250, 204, 21, 0.96);
       color: #0f172a;
       border-color: #ffffff;
-      box-shadow: 0 6px 24px rgba(250, 204, 21, 0.7);
+      box-shadow: 0 6px 24px rgba(250, 204, 21, 0.72);
       z-index: 25;
     }
 
@@ -118,22 +112,22 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
+      gap: 5px;
+      padding: 4px 12px;
       border-radius: 9999px;
-      background: rgba(127, 29, 29, 0.9);
-      border: 1px solid rgba(250, 204, 21, 0.8);
+      background: rgba(153, 27, 27, 0.92);
+      border: 1.5px solid rgba(250, 204, 21, 0.85);
       color: #fef08a;
-      font-size: 0.68rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 10px rgba(250, 204, 21, 0.25);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), 0 0 12px rgba(250, 204, 21, 0.3);
       transition: transform 0.2s ease, background 0.2s, color 0.2s;
     }
 
     .gift-num-tag:hover {
-      transform: translate(-50%, -112%) scale(1.12);
+      transform: translate(-50%, -115%) scale(1.14);
       background: rgba(250, 204, 21, 0.96);
       color: #0f172a;
       z-index: 22;
@@ -149,7 +143,7 @@
       transform: translate(-50%, -100%);
       pointer-events: none;
       z-index: 12;
-      max-width: 240px;
+      max-width: 245px;
       padding: 8px 13px;
       border-radius: 16px;
       background: rgba(15, 23, 42, 0.88);
@@ -157,7 +151,7 @@
       color: #fef9c3;
       font-size: 0.74rem;
       font-weight: 600;
-      line-height: 1.35;
+      line-height: 1.38;
       text-align: center;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55), 0 0 18px rgba(250, 204, 21, 0.25);
       backdrop-filter: blur(10px);
@@ -176,7 +170,7 @@
     }
 
     .glass-panel {
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.74);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -184,11 +178,11 @@
     }
 
     .glass-gold {
-      background: linear-gradient(145deg, rgba(23, 37, 66, 0.88), rgba(11, 18, 34, 0.94));
+      background: linear-gradient(145deg, rgba(23, 37, 66, 0.9), rgba(11, 18, 34, 0.95));
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(250, 204, 21, 0.15);
+      border: 1px solid rgba(250, 204, 21, 0.38);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.72), 0 0 35px rgba(250, 204, 21, 0.16);
     }
 
     .custom-scroll::-webkit-scrollbar {
@@ -227,54 +221,71 @@
   <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
   <div id="labels-layer"></div>
 
-  <header class="fixed top-0 left-0 right-0 z-10 pointer-events-none p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-    <div class="pointer-events-auto text-center sm:text-left">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-xs font-medium mb-1.5">
-        <span>Giáng Sinh An Lành 2026</span>
+  <header class="fixed top-0 left-0 right-0 z-10 pointer-events-none p-3.5 sm:p-6 flex flex-col lg:flex-row items-center justify-between gap-3">
+    <div class="pointer-events-auto text-center lg:text-left">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-xs font-medium mb-1">
+        <span>🎄 Giáng Sinh An Lành 2026</span>
       </div>
       <h1 class="font-serif-title text-2xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 drop-shadow-[0_2px_12px_rgba(250,204,21,0.35)]">
         Cây Thông Giáng Sinh của Qag
       </h1>
-      <p class="text-slate-300/90 text-xs sm:text-sm mt-1">
-        Chạm vào quả chuông 001–050, nhân vật Noel hoặc 10 hộp quà dưới gốc cây
+      <p class="text-slate-300/90 text-xs sm:text-sm mt-0.5">
+        Chạm vào 25 quả trang trí (001–025), nhân vật Noel hoặc 3 hộp quà dưới gốc cây
       </p>
     </div>
 
     <div class="pointer-events-auto flex items-center gap-2 flex-wrap justify-center">
       <div class="glass-panel rounded-xl flex items-center overflow-hidden">
-        <button id="btn-music" onclick="toggleMusic()" class="hover:bg-slate-800/90 text-amber-200 px-3.5 py-2 text-xs sm:text-sm font-medium flex items-center gap-2 transition active:scale-95" title="Bật/Tắt hộp nhạc Giáng sinh">
+        <button id="btn-music" onclick="toggleMusic()" class="hover:bg-slate-800/90 text-amber-200 px-3 py-2 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition active:scale-95" title="Bật/Tắt hộp nhạc Giáng sinh">
           <span id="music-icon">🎶</span>
           <span id="music-label">Đang phát</span>
         </button>
-        <button id="btn-next-song" onclick="switchChristmasSong()" class="border-l border-white/10 hover:bg-amber-400/20 text-amber-300 px-2.5 py-2 text-xs font-medium transition active:scale-95" title="Đổi bản nhạc Giáng sinh khác">
+        <button id="btn-next-song" onclick="switchChristmasSong()" class="border-l border-white/10 hover:bg-amber-400/20 text-amber-300 px-2.5 py-2 text-xs font-medium transition active:scale-95" title="Chuyển sang bài hát Giáng sinh tiếp theo">
           ⏭️
         </button>
       </div>
 
-      <button id="btn-snow" onclick="toggleSnow()" class="glass-panel hover:bg-slate-800/90 text-sky-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2 transition active:scale-95" title="Bật/Tắt tuyết rơi">
+      <button id="btn-resolution" onclick="toggleResolutionMode()" class="glass-panel hover:bg-slate-800/90 text-cyan-200 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition active:scale-95" title="Tự động tối ưu 1080p / 2K theo cấu hình máy (Bấm để chuyển đổi)">
+        <span>🖥️</span>
+        <span id="res-label">Auto 1080p</span>
+      </button>
+
+      <button id="btn-snow" onclick="toggleSnow()" class="glass-panel hover:bg-slate-800/90 text-sky-200 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition active:scale-95" title="Bật/Tắt tuyết rơi">
         <span>❄️</span>
         <span class="hidden md:inline" id="snow-label">Tuyết: Bật</span>
       </button>
 
-      <button onclick="openDirectoryModal()" class="glass-panel hover:bg-slate-800/90 text-emerald-200 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2 transition active:scale-95" title="Danh sách 50 quả chuông">
+      <button onclick="openDirectoryModal()" class="glass-panel hover:bg-slate-800/90 text-emerald-200 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition active:scale-95" title="Danh sách 25 quả trang trí">
         <span>🔔</span>
-        <span>Tìm số (<span id="bell-count-badge">50</span>)</span>
+        <span>Tìm số (<span id="bell-count-badge">25</span>)</span>
       </button>
 
-      <button onclick="openAdminAuthModal()" class="glass-panel hover:bg-amber-500/20 border-amber-400/30 text-amber-300 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2 transition active:scale-95" title="Khu vực quản lý của Qag">
+      <button onclick="openAdminAuthModal()" class="glass-panel hover:bg-amber-500/20 border-amber-400/30 text-amber-300 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition active:scale-95" title="Khu vực quản lý của Qag">
         <span>⚙️</span>
         <span class="hidden sm:inline">Góc của Qag</span>
       </button>
     </div>
   </header>
 
-  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-10 pointer-events-none w-max max-w-[92vw]">
-    <div class="glass-panel px-4 py-2 rounded-full text-[11px] sm:text-xs text-slate-300 flex items-center gap-3 shadow-lg">
+  <div class="fixed bottom-14 left-1/2 -translate-x-1/2 z-10 pointer-events-none w-[94vw] max-w-xl">
+    <div class="glass-panel px-4 py-2.5 rounded-2xl text-center border border-amber-300/25 shadow-xl">
+      <div class="flex items-center justify-center gap-2 text-[11px] text-amber-300/90 font-semibold">
+        <span>🎵</span>
+        <span id="current-song-title">1/6 • Đêm Thánh Vô Cùng (Silent Night)</span>
+      </div>
+      <p id="current-song-lyric" class="text-xs sm:text-sm text-slate-100/95 italic mt-0.5 leading-snug transition-opacity duration-300">
+        "Đêm thánh vô cùng, giây phút tưng bừng, đất với trời se chữ đồng..."
+      </p>
+    </div>
+  </div>
+
+  <div class="fixed bottom-3 left-1/2 -translate-x-1/2 z-10 pointer-events-none w-max max-w-[94vw]">
+    <div class="glass-panel px-4 py-1.5 rounded-full text-[11px] sm:text-xs text-slate-300 flex items-center gap-3 shadow-lg">
       <span>Kéo để xoay cây</span>
       <span class="text-slate-600">|</span>
-      <span>Cuộn / Chụm để phóng to</span>
+      <span>Cuộn / Chụm phóng to</span>
       <span class="text-slate-600 hidden sm:inline">|</span>
-      <span class="hidden sm:inline text-amber-300">Ấn chuông 001–050, nhân vật hoặc hộp quà</span>
+      <span class="hidden sm:inline text-amber-300">Ấn số 001–025, nhân vật hoặc 3 hộp quà</span>
     </div>
   </div>
 
@@ -285,7 +296,6 @@
     </div>
   </div>
 
-  <!-- Modal mở chuông 001 - 050 -->
   <div id="bell-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
     <div class="glass-gold w-full max-w-md rounded-3xl p-6 sm:p-7 relative transform transition-all scale-95 opacity-0" id="bell-modal-card">
       <button onclick="closeBellModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition">
@@ -293,10 +303,10 @@
       </button>
 
       <div class="text-center mb-5">
-        <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-amber-300/25 to-yellow-600/25 border border-amber-400/40 flex items-center justify-center text-3xl animate-float shadow-[0_0_25px_rgba(250,204,21,0.3)]">
+        <div id="modal-ornament-icon" class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-amber-300/25 to-yellow-600/25 border border-amber-400/40 flex items-center justify-center text-3xl animate-float shadow-[0_0_25px_rgba(250,204,21,0.3)]">
           🔔
         </div>
-        <span class="text-xs uppercase tracking-widest text-amber-300/80 font-semibold">Quả chuông mã số</span>
+        <span class="text-xs uppercase tracking-widest text-amber-300/80 font-semibold">Vật trang trí mã số</span>
         <h2 id="modal-recipient-name" class="font-serif-title text-2xl sm:text-3xl font-bold text-white mt-1">
           001
         </h2>
@@ -358,7 +368,6 @@
     </div>
   </div>
 
-  <!-- Modal danh sách 50 quả chuông -->
   <div id="directory-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
     <div class="glass-gold w-full max-w-md rounded-3xl p-6 relative">
       <button onclick="closeDirectoryModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition">
@@ -366,17 +375,17 @@
       </button>
 
       <h3 class="font-serif-title text-xl sm:text-2xl font-bold text-amber-300 mb-1">
-        Danh Sách 50 Quả Chuông
+        Danh Sách 25 Quả Trang Trí
       </h3>
       <p class="text-xs text-slate-300 mb-4">
-        Chọn số từ 001 đến 050 để camera bay tới quả chuông và mở lời nhắn:
+        Chọn số từ 001 đến 025 để camera bay tới vị trí treo và mở lời nhắn:
       </p>
 
       <input
         type="text"
         id="search-bell-input"
         oninput="renderDirectoryList(this.value)"
-        placeholder="Gõ số (VD: 001, 024, 050)..."
+        placeholder="Gõ số (VD: 001, 012, 025)..."
         class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-amber-400 mb-3"
       />
 
@@ -384,7 +393,6 @@
     </div>
   </div>
 
-  <!-- Modal quản lý của Qag -->
   <div id="admin-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
     <div class="glass-gold w-full max-w-2xl rounded-3xl p-6 sm:p-7 relative max-h-[90vh] flex flex-col">
       <button onclick="closeAdminModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition">
@@ -397,17 +405,17 @@
         </div>
         <h3 class="font-serif-title text-2xl font-bold text-amber-300">Góc Quản Lý của Qag</h3>
         <p class="text-xs text-slate-300 mt-1 mb-5">
-          Nhập mã PIN quản trị để thêm/sửa quả chuông, mật khẩu và xuất dữ liệu lên code.
+          Nhập mật khẩu quản trị để chỉnh sửa mật khẩu và lời chúc của từng số 001–025.
         </p>
         <form onsubmit="handleAdminLogin(event)" class="space-y-3">
           <input
             type="password"
             id="admin-pin-input"
-            placeholder="Nhập mã PIN quản trị"
+            placeholder="Nhập mật khẩu quản trị"
             class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-amber-400/35 text-center text-white tracking-widest focus:outline-none focus:border-amber-400"
             required
           />
-          <p id="admin-pin-error" class="text-xs text-rose-400 hidden">Mã PIN không chính xác!</p>
+          <p id="admin-pin-error" class="text-xs text-rose-400 hidden">Mật khẩu quản trị không chính xác!</p>
           <button type="submit" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">
             Vào Bảng Điều Khiển
           </button>
@@ -417,10 +425,10 @@
       <div id="admin-dashboard-view" class="hidden flex-col overflow-hidden h-full">
         <div class="mb-4 pr-8">
           <h3 class="font-serif-title text-xl sm:text-2xl font-bold text-amber-300">
-            Tùy Chỉnh Chuông & Lời Nhắn của Qag
+            Tùy Chỉnh Bóng & Chuông của Qag
           </h3>
           <p class="text-xs text-slate-300 mt-0.5">
-            Thay đổi được lưu ngay trên trình duyệt. Nhấn <strong>"Sao chép dữ liệu để dán vào code"</strong> để dán vào code khi đưa web lên mạng cho bạn bè xem!
+            Chỉnh sửa mật khẩu hoặc lời chúc riêng cho từng số (001–025). Dữ liệu tự động lưu trên trình duyệt.
           </p>
         </div>
 
@@ -428,24 +436,24 @@
           <input type="hidden" id="edit-bell-id" value="" />
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Số / Nhãn trên quả chuông *</label>
+              <label class="block text-[11px] text-slate-400 mb-1">Số / Nhãn hiển thị *</label>
               <input type="text" id="input-bell-name" placeholder="VD: 001..." required class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-white/15 text-sm text-white focus:border-amber-400 focus:outline-none" />
             </div>
             <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Mật khẩu mở chuông *</label>
+              <label class="block text-[11px] text-slate-400 mb-1">Mật khẩu mở lời chúc *</label>
               <input type="text" id="input-bell-pass" placeholder="VD: noel001..." required class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-white/15 text-sm text-white focus:border-amber-400 focus:outline-none" />
             </div>
           </div>
           <div>
             <label class="block text-[11px] text-slate-400 mb-1">Lời nhắn từ Qag *</label>
-            <textarea id="input-bell-msg" rows="2" placeholder="Viết lời chúc Giáng sinh dành riêng cho số này..." required class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-white/15 text-sm text-white focus:border-amber-400 focus:outline-none"></textarea>
+            <textarea id="input-bell-msg" rows="2" placeholder="Viết lời chúc Giáng sinh chân thành dành cho số này..." required class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-white/15 text-sm text-white focus:border-amber-400 focus:outline-none"></textarea>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <button type="button" id="btn-cancel-edit" onclick="resetAdminForm()" class="hidden px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-xs text-slate-300">
               Hủy sửa
             </button>
             <button type="submit" id="btn-save-bell" class="ml-auto px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition">
-              + Thêm Quả Chuông
+              + Thêm Vật Trang Trí
             </button>
           </div>
         </form>
@@ -454,7 +462,7 @@
           <span class="text-xs font-semibold text-amber-200 uppercase tracking-wider">Danh sách hiện tại (<span id="admin-total-count">0</span>)</span>
           <div class="flex gap-2">
             <button onclick="resetToDefaultData()" class="text-[11px] text-slate-400 hover:text-rose-300 underline">
-              Khôi phục mặc định 001–050
+              Khôi phục mặc định 001–025
             </button>
           </div>
         </div>
@@ -463,7 +471,7 @@
 
         <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2">
           <span class="text-[11px] text-slate-400">
-            Muốn bạn bè mở link đều thấy dữ liệu mới?
+            Cập nhật cố định lên GitHub Pages:
           </span>
           <button onclick="copyConfigForGitHub()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg transition">
             <span>Sao chép dữ liệu để dán vào code</span>
@@ -473,7 +481,6 @@
     </div>
   </div>
 
-  <!-- Modal tương tác nhân vật Noel -->
   <div id="character-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
     <div class="glass-gold w-full max-w-md rounded-3xl p-6 sm:p-7 relative">
       <button onclick="closeCharacterModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition">
@@ -510,7 +517,6 @@
     </div>
   </div>
 
-  <!-- Modal mở 10 hộp quà dưới gốc cây -->
   <div id="gift-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
     <div class="glass-gold w-full max-w-md rounded-3xl p-6 sm:p-7 relative">
       <button onclick="closeGiftModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 hover:text-white transition">
@@ -535,7 +541,7 @@
           <input
             type="text"
             id="gift-password-input"
-            placeholder="VD: QUA01 hoặc QUA02..."
+            placeholder="VD: QUA01, QUA02 hoặc QUA03..."
             autocomplete="off"
             class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-amber-400/35 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 text-center text-base tracking-widest uppercase"
             required
@@ -569,25 +575,35 @@
 
   <script>
     const ADMIN_PIN = "2026";
-    const STORAGE_KEY = "qag_christmas_bells_v10_fixed_001_050";
-    const TREE_SCALE = 5.0;
+    const STORAGE_KEY = "qag_christmas_decomytree_25_v1";
+    const TREE_SCALE = 3.2;
 
-    function buildDefaultBells001To050() {
+    function buildDefaultBells001To025() {
+      const sincereWishes = [
+        "Chúc bạn một mùa Giáng sinh an yên bên gia đình và những người thương yêu. Mong mọi điều bình dị nhất sẽ mang lại niềm vui trọn vẹn cho bạn.",
+        "Gửi đến bạn chút ấm áp của đêm Noel. Chúc năm mới sắp tới luôn khỏe mạnh, vững vàng và đạt được những ước mơ ấp ủ.",
+        "Mùa đông có thể lạnh nhưng mong trái tim bạn luôn ấm áp tiếng cười. Chúc Giáng sinh an lành và thật nhiều may mắn!",
+        "Cảm ơn vì đã luôn đồng hành và chia sẻ những khoảnh khắc đáng nhớ. Chúc bạn một mùa lễ hội ngọt ngào và bình an.",
+        "Chúc mọi nỗi lo của năm cũ nhẹ nhàng trôi qua theo tuyết trắng, nhường chỗ cho niềm hy vọng và hạnh phúc rạng ngời."
+      ];
       const arr = [];
-      for (let i = 1; i <= 50; i++) {
+      for (let i = 1; i <= 25; i++) {
         const stt = String(i).padStart(3, "0");
+        const isGoldenBell = i % 3 === 0;
+        const baseWish = sincereWishes[(i - 1) % sincereWishes.length];
         arr.push({
-          id: `bell-${stt}`,
+          id: `ornament-${stt}`,
           name: stt,
+          type: isGoldenBell ? "bell" : "ball",
           password: `noel${stt}`,
           hint: `Định dạng: noel + stt (ví dụ: noel${stt})`,
-          message: `Chúc chủ nhân quả chuông số ${stt} một mùa Giáng sinh thật ấm áp, rạng rỡ và tràn ngập niềm vui! Mong rằng những điều dịu dàng và may mắn nhất sẽ luôn đồng hành cùng bạn. Merry Christmas từ Qag!`
+          message: `[Mã số ${stt}] ${baseWish}\n\nMerry Christmas & Happy New Year — Từ Qag!`
         });
       }
       return arr;
     }
 
-    const DEFAULT_BELLS_DATA = buildDefaultBells001To050();
+    const DEFAULT_BELLS_DATA = buildDefaultBells001To025();
 
     let bellsData = [];
     function loadBellsData() {
@@ -614,7 +630,69 @@
       }
     }
 
-    let scene, camera, renderer, composer, bloomPass, controls;
+    let resolutionMode = "auto";
+    let activeTierLabel = "1080p";
+
+    function detectHardwareTier() {
+      const cores = navigator.hardwareConcurrency || 4;
+      const ram = navigator.deviceMemory || 4;
+      const dpr = window.devicePixelRatio || 1;
+      const maxScreenSide = Math.max(window.screen.width * dpr, window.screen.height * dpr);
+
+      let gpuHighEnd = false;
+      try {
+        const testCanvas = document.createElement("canvas");
+        const gl = testCanvas.getContext("webgl") || testCanvas.getContext("experimental-webgl");
+        if (gl) {
+          const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+          const rendererStr = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)).toLowerCase() : "";
+          if (/rtx|gtx|radeon rx|apple m1|apple m2|apple m3|apple m4|arc a|quadro/.test(rendererStr)) {
+            gpuHighEnd = true;
+          }
+        }
+      } catch (e) {}
+
+      const isStrongMachine = (cores >= 8 && ram >= 8) || (gpuHighEnd && maxScreenSide >= 2200);
+      return isStrongMachine ? "2k" : "1080p";
+    }
+
+    function getTargetRenderConfig() {
+      const tier = resolutionMode === "auto" ? detectHardwareTier() : resolutionMode;
+      activeTierLabel = tier === "2k" ? "2K" : "1080p";
+
+      const maxW = tier === "2k" ? 2560 : 1920;
+      const maxH = tier === "2k" ? 1440 : 1080;
+      const pixelRatio = tier === "2k" ? Math.min(window.devicePixelRatio || 1, 1.5) : 1;
+
+      const width = Math.min(window.innerWidth, maxW);
+      const height = Math.min(window.innerHeight, maxH);
+      return { tier, width, height, pixelRatio };
+    }
+
+    function updateResolutionButtonUI() {
+      const labelEl = document.getElementById("res-label");
+      if (!labelEl) return;
+      if (resolutionMode === "auto") {
+        labelEl.textContent = `Auto ${activeTierLabel}`;
+      } else {
+        labelEl.textContent = activeTierLabel;
+      }
+    }
+
+    function toggleResolutionMode() {
+      if (resolutionMode === "auto") {
+        resolutionMode = activeTierLabel === "1080p" ? "2k" : "1080p";
+      } else if (resolutionMode === "1080p") {
+        resolutionMode = "2k";
+      } else {
+        resolutionMode = "auto";
+      }
+      onWindowResize();
+      updateResolutionButtonUI();
+      showToast("🖥️", `Chế độ hiển thị: ${resolutionMode === "auto" ? "Tự động (" + activeTierLabel + ")" : activeTierLabel}`);
+    }
+
+    let scene, camera, renderer, controls;
     let treeGroup, bellsGroup, giftsGroup, santaRig, santaSpeechEl;
     let snowLayers = [], starMesh, starHalo, fairyLightsMesh, fairyLightData = [];
     let reindeerLegGroups = [];
@@ -629,7 +707,7 @@
     let selectedBellData = null;
 
     let cameraFocusTarget = null;
-    let controlsTargetGoal = new THREE.Vector3(0, 3.5 * TREE_SCALE, 0);
+    let controlsTargetGoal = new THREE.Vector3(0, 3.35 * TREE_SCALE, 0);
 
     let snowEnabled = true;
     let musicPlaying = true;
@@ -638,20 +716,18 @@
 
     const SANTA_WISHES = [
       "Ho ho ho! Chúc mọi người Giáng sinh an lành & tràn ngập yêu thương!",
-      "Đêm Noel rực rỡ! Đừng quên tìm quả chuông 001–050 và mở quà nhé!",
-      "Rudolph dẫn đường đây! Chúc gia đình và bạn bè của Qag luôn hạnh phúc!",
-      "Mùa đông ấm áp cùng Qag! Chạm vào các nhân vật để lấy mật mã mở quà!"
+      "Đêm Noel ấm áp! Đừng quên mở 25 quả trang trí 001–025 nhé!",
+      "Rudolph dẫn đường đây! Chạm vào các nhân vật để nhận mật mã mở 3 hộp quà!",
+      "Chúc gia đình và bạn bè của Qag một mùa lễ hội thật bình yên!"
     ];
 
     const CHARACTER_GIFT_MAP = [
       { emoji: "🎅", name: "Ông Già Noel & Tuần Lộc", giftNumber: "01", code: "QUA01", greeting: "Ho ho ho! Ta là Ông Già Noel đây! Hãy dùng mật mã này để mở Hộp Quà số #01 dưới gốc cây thông nhé!" },
-      { emoji: "⛄", name: "Người Tuyết Nhảy Múa", giftNumber: "02", code: "QUA02", greeting: "Brr... tuyết rơi vui quá! Chúc bạn mùa Noel ấm áp và mở thành công Hộp Quà số #02 nha!" },
-      { emoji: "🧝", name: "Chú Yêu Tinh Noel", giftNumber: "03", code: "QUA03", greeting: "Ting ting! Tớ vừa gói xong món quà đặc biệt cho bạn. Nhập mật mã để mở Hộp Quà số #03 nhé!" },
-      { emoji: "🐧", name: "Chim Cánh Cụt Đeo Khăn", giftNumber: "04", code: "QUA04", greeting: "Waddle waddle! Chúc bạn Giáng sinh nhiều niềm vui, nhớ mở Hộp Quà số #04 bằng mật mã này!" },
-      { emoji: "🦌", name: "Tuần Lộc Rudolph", giftNumber: "05", code: "QUA05", greeting: "Mũi đỏ của tớ sáng rực dẫn đường cho bạn tới Hộp Quà số #05 đây! Dùng mật mã này nhé!" }
+      { emoji: "⛄", name: "Người Tuyết Vui Vẻ", giftNumber: "02", code: "QUA02", greeting: "Tuyết rơi lung linh quá! Chúc bạn mùa Noel ấm áp và mở thành công Hộp Quà số #02 nha!" },
+      { emoji: "🧝", name: "Chú Yêu Tinh Noel", giftNumber: "03", code: "QUA03", greeting: "Ting ting! Tớ vừa chuẩn bị xong món quà bí mật cho bạn. Nhập mật mã để mở Hộp Quà số #03 nhé!" },
+      { emoji: "🐧", name: "Chim Cánh Cụt Đeo Khăn", giftNumber: "01", code: "QUA01", greeting: "Chúc bạn Giáng sinh thật nhiều niềm vui! Dùng mật mã này để mở Hộp Quà số #01 dưới gốc cây nha!" }
     ];
 
-    // Tạo hình trụ bo tròn tương thích mọi phiên bản Three.js (kể cả r128)
     function createRoundedCylinderMesh(radius, length, mat) {
       const group = new THREE.Group();
       const cyl = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, length, 12), mat);
@@ -668,21 +744,72 @@
       canvas.width = 512;
       canvas.height = 512;
       const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#3b2314";
+      ctx.fillStyle = "#3e2415";
       ctx.fillRect(0, 0, 512, 512);
-      for (let i = 0; i < 1400; i++) {
+      for (let i = 0; i < 1600; i++) {
         const x = Math.random() * 512;
         const y = Math.random() * 512;
         const w = 1.5 + Math.random() * 4;
-        const h = 25 + Math.random() * 90;
-        const shade = Math.random();
-        ctx.fillStyle = shade > 0.5 ? "rgba(24, 13, 7, 0.55)" : "rgba(88, 55, 34, 0.35)";
+        const h = 25 + Math.random() * 95;
+        ctx.fillStyle = Math.random() > 0.5 ? "rgba(24, 13, 7, 0.58)" : "rgba(92, 58, 36, 0.38)";
         ctx.fillRect(x, y, w, h);
       }
       const tex = new THREE.CanvasTexture(canvas);
       tex.wrapS = THREE.RepeatWrapping;
       tex.wrapT = THREE.RepeatWrapping;
       tex.repeat.set(3, 6);
+      return tex;
+    }
+
+    function createPineNeedleBranchTexture() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, 512, 512);
+
+      ctx.strokeStyle = "#4a2c18";
+      ctx.lineWidth = 8;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(256, 495);
+      ctx.quadraticCurveTo(252, 260, 256, 32);
+      ctx.stroke();
+
+      const greens = ["#0b4626", "#115e34", "#177542", "#0d522c", "#1e874e"];
+
+      for (let y = 480; y >= 36; y -= 4.5) {
+        const progress = 1 - (y - 36) / (480 - 36);
+        const maxSpread = 195 * Math.sin(Math.min(1, progress * 1.12) * Math.PI * 0.72) + 28;
+
+        for (let side of [-1, 1]) {
+          for (let layer = 0; layer < 2; layer++) {
+            const len = maxSpread * (0.68 + Math.random() * 0.36);
+            const angle = side * (0.48 + Math.random() * 0.42);
+            const endX = 256 + Math.sin(angle) * len;
+            const endY = y - Math.cos(angle) * len * 0.72;
+
+            ctx.strokeStyle = greens[Math.floor(Math.random() * greens.length)];
+            ctx.lineWidth = 2.6 + Math.random() * 1.6;
+            ctx.beginPath();
+            ctx.moveTo(256 + side * 2, y);
+            ctx.lineTo(endX, endY);
+            ctx.stroke();
+
+            if (Math.random() > 0.62) {
+              ctx.strokeStyle = "rgba(241, 245, 249, 0.78)";
+              ctx.lineWidth = 2.0;
+              ctx.beginPath();
+              ctx.moveTo(256 + Math.sin(angle) * (len * 0.78), y - Math.cos(angle) * (len * 0.78) * 0.72);
+              ctx.lineTo(endX, endY);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.encoding = THREE.sRGBEncoding;
       return tex;
     }
 
@@ -703,27 +830,21 @@
       const tex = new THREE.CanvasTexture(canvas);
       tex.wrapS = THREE.RepeatWrapping;
       tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(16, 16);
+      tex.repeat.set(14, 14);
       return tex;
-    }
-
-    function get1080pRenderSize() {
-      const pixelRatio = 1;
-      const width = Math.min(window.innerWidth, 1920);
-      const height = Math.min(window.innerHeight, 1080);
-      return { pixelRatio, width, height };
     }
 
     function initThreeJS() {
       const container = document.getElementById("canvas-container");
 
       scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x050b17, 0.0052);
+      scene.fog = new THREE.FogExp2(0x061021, 0.0072);
 
-      camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 500);
-      camera.position.set(0, 4.2 * TREE_SCALE, 12.2 * TREE_SCALE);
+      camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 400);
+      camera.position.set(0, 4.1 * TREE_SCALE, 11.4 * TREE_SCALE);
 
-      const { pixelRatio, width, height } = get1080pRenderSize();
+      const { width, height, pixelRatio } = getTargetRenderConfig();
+      updateResolutionButtonUI();
 
       renderer = new THREE.WebGLRenderer({
         antialias: true,
@@ -737,39 +858,16 @@
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.08;
+      renderer.toneMappingExposure = 1.12;
       renderer.outputEncoding = THREE.sRGBEncoding;
       container.appendChild(renderer.domElement);
-
-      const renderTarget = new THREE.WebGLRenderTarget(
-        width * pixelRatio,
-        height * pixelRatio,
-        {
-          minFilter: THREE.LinearFilter,
-          magFilter: THREE.LinearFilter,
-          format: THREE.RGBAFormat,
-          encoding: THREE.sRGBEncoding
-        }
-      );
-
-      composer = new THREE.EffectComposer(renderer, renderTarget);
-      const renderScene = new THREE.RenderPass(scene, camera);
-      composer.addPass(renderScene);
-
-      bloomPass = new THREE.UnrealBloomPass(
-        new THREE.Vector2(width * pixelRatio, height * pixelRatio),
-        0.72,
-        0.55,
-        0.78
-      );
-      composer.addPass(bloomPass);
 
       controls = new THREE.OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
       controls.dampingFactor = 0.055;
-      controls.target.set(0, 3.5 * TREE_SCALE, 0);
-      controls.minDistance = 2.0 * TREE_SCALE;
-      controls.maxDistance = 24 * TREE_SCALE;
+      controls.target.set(0, 3.35 * TREE_SCALE, 0);
+      controls.minDistance = 2.2 * TREE_SCALE;
+      controls.maxDistance = 22 * TREE_SCALE;
       controls.maxPolarAngle = Math.PI * 0.535;
       controls.minPolarAngle = Math.PI * 0.08;
       controls.autoRotate = true;
@@ -781,9 +879,13 @@
       });
       controls.addEventListener("end", () => {
         setTimeout(() => {
-          if (!document.getElementById("bell-modal").classList.contains("flex") &&
-              !document.getElementById("character-modal").classList.contains("flex") &&
-              !document.getElementById("gift-modal").classList.contains("flex")) {
+          const bellModal = document.getElementById("bell-modal");
+          const charModal = document.getElementById("character-modal");
+          const giftModal = document.getElementById("gift-modal");
+          if (bellModal && charModal && giftModal &&
+              !bellModal.classList.contains("flex") &&
+              !charModal.classList.contains("flex") &&
+              !giftModal.classList.contains("flex")) {
             controls.autoRotate = true;
           }
         }, 3800);
@@ -791,11 +893,11 @@
 
       setupLighting();
       buildEnvironment();
-      buildGiantChristmasTree();
-      rebuildBellsOnTree();
+      buildDecoMyTreeRealisticPine();
+      rebuildOrnamentsOnTree();
       buildSantaAndReindeer3D();
       buildFestiveGroundCharacters3D();
-      buildTenGiftBoxesUnderTree();
+      buildThreeGiftBoxesUnderTree();
       collectInteractiveHitObjects();
       buildMultiLayerSnow();
       buildMilkyWaySky();
@@ -823,29 +925,29 @@
     }
 
     function setupLighting() {
-      const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x1e293b, 0.72);
+      const hemiLight = new THREE.HemisphereLight(0xbae6fd, 0x1e293b, 0.85);
       scene.add(hemiLight);
 
-      const starPointLight = new THREE.PointLight(0xffd54f, 3.6, 18 * TREE_SCALE, 1.3);
-      starPointLight.position.set(0, 7.85 * TREE_SCALE, 0);
+      const starPointLight = new THREE.PointLight(0xffd54f, 3.2, 18 * TREE_SCALE, 1.3);
+      starPointLight.position.set(0, 7.6 * TREE_SCALE, 0);
       starPointLight.castShadow = true;
       starPointLight.shadow.mapSize.width = 1024;
       starPointLight.shadow.mapSize.height = 1024;
       starPointLight.shadow.bias = -0.0005;
       scene.add(starPointLight);
 
-      const innerWarmLight = new THREE.PointLight(0xf59e0b, 1.85, 10.5 * TREE_SCALE);
-      innerWarmLight.position.set(0, 3.6 * TREE_SCALE, 0);
+      const innerWarmLight = new THREE.PointLight(0xf59e0b, 1.75, 10 * TREE_SCALE);
+      innerWarmLight.position.set(0, 3.4 * TREE_SCALE, 0);
       scene.add(innerWarmLight);
 
-      const moonLight = new THREE.DirectionalLight(0xdbeafe, 1.3);
-      moonLight.position.set(7 * TREE_SCALE, 13 * TREE_SCALE, 8.4 * TREE_SCALE);
+      const moonLight = new THREE.DirectionalLight(0xe0f2fe, 1.35);
+      moonLight.position.set(7 * TREE_SCALE, 12.5 * TREE_SCALE, 8.2 * TREE_SCALE);
       moonLight.castShadow = true;
       moonLight.shadow.mapSize.width = 2048;
       moonLight.shadow.mapSize.height = 2048;
       moonLight.shadow.camera.near = 0.4 * TREE_SCALE;
-      moonLight.shadow.camera.far = 35 * TREE_SCALE;
-      const d = 7.6 * TREE_SCALE;
+      moonLight.shadow.camera.far = 34 * TREE_SCALE;
+      const d = 7.4 * TREE_SCALE;
       moonLight.shadow.camera.left = -d;
       moonLight.shadow.camera.right = d;
       moonLight.shadow.camera.top = d;
@@ -853,21 +955,21 @@
       moonLight.shadow.bias = -0.0004;
       scene.add(moonLight);
 
-      const rimLight = new THREE.DirectionalLight(0xfbbf24, 0.5);
-      rimLight.position.set(-6.8 * TREE_SCALE, 4.8 * TREE_SCALE, -6.4 * TREE_SCALE);
+      const rimLight = new THREE.DirectionalLight(0xfbbf24, 0.55);
+      rimLight.position.set(-6.5 * TREE_SCALE, 4.6 * TREE_SCALE, -6.2 * TREE_SCALE);
       scene.add(rimLight);
     }
 
     function buildEnvironment() {
-      const groundGeo = new THREE.CircleGeometry(22 * TREE_SCALE, 112, 0, Math.PI * 2);
+      const groundGeo = new THREE.CircleGeometry(21 * TREE_SCALE, 96, 0, Math.PI * 2);
       const posAttr = groundGeo.attributes.position;
       for (let i = 0; i < posAttr.count; i++) {
         const x = posAttr.getX(i);
         const y = posAttr.getY(i);
         const dist = Math.hypot(x, y);
         const normDist = dist / TREE_SCALE;
-        const mound = Math.exp(-normDist * normDist * 0.08) * 0.28 * TREE_SCALE;
-        const ripples = (Math.sin(normDist * 0.55) * Math.cos(normDist * 0.42)) * 0.065 * TREE_SCALE;
+        const mound = Math.exp(-normDist * normDist * 0.08) * 0.25 * TREE_SCALE;
+        const ripples = (Math.sin(normDist * 0.55) * Math.cos(normDist * 0.42)) * 0.055 * TREE_SCALE;
         const edgeFade = Math.min(1, normDist / 1.5);
         posAttr.setZ(i, (mound + ripples) * edgeFade);
       }
@@ -887,48 +989,25 @@
       ground.receiveShadow = true;
       scene.add(ground);
 
-      const ringGeo = new THREE.RingGeometry(2.6 * TREE_SCALE, 2.75 * TREE_SCALE, 64);
+      const ringGeo = new THREE.RingGeometry(2.55 * TREE_SCALE, 2.7 * TREE_SCALE, 64);
       const ringMat = new THREE.MeshBasicMaterial({
         color: 0xfacc15,
         transparent: true,
-        opacity: 0.24,
+        opacity: 0.25,
         side: THREE.DoubleSide
       });
       const ring = new THREE.Mesh(ringGeo, ringMat);
       ring.rotation.x = -Math.PI / 2;
       ring.position.y = 0.04 * TREE_SCALE;
       scene.add(ring);
-
-      const driftGeo = new THREE.SphereGeometry(1, 24, 16);
-      const driftMat = new THREE.MeshStandardMaterial({
-        color: 0xf1f5f9,
-        roughness: 0.85,
-        metalness: 0.02,
-        bumpMap: snowBump,
-        bumpScale: 0.02 * TREE_SCALE
-      });
-      for (let i = 0; i < 24; i++) {
-        const angle = (i / 24) * Math.PI * 2 + (i % 3) * 0.15;
-        const dist = (3.8 + (i % 5) * 1.45) * TREE_SCALE;
-        const drift = new THREE.Mesh(driftGeo, driftMat);
-        drift.scale.set(
-          (1.3 + (i % 4) * 0.5) * TREE_SCALE,
-          (0.18 + (i % 3) * 0.08) * TREE_SCALE,
-          (0.95 + (i % 3) * 0.35) * TREE_SCALE
-        );
-        drift.position.set(Math.cos(angle) * dist, 0.04 * TREE_SCALE, Math.sin(angle) * dist);
-        drift.rotation.y = -angle;
-        drift.receiveShadow = true;
-        scene.add(drift);
-      }
     }
 
-    function buildGiantChristmasTree() {
+    function buildDecoMyTreeRealisticPine() {
       treeGroup = new THREE.Group();
       scene.add(treeGroup);
 
       const barkTex = createBarkTexture();
-      const trunkGeo = new THREE.CylinderGeometry(0.24 * TREE_SCALE, 0.52 * TREE_SCALE, 1.55 * TREE_SCALE, 20);
+      const trunkGeo = new THREE.CylinderGeometry(0.18 * TREE_SCALE, 0.46 * TREE_SCALE, 1.5 * TREE_SCALE, 20);
       const trunkMat = new THREE.MeshStandardMaterial({
         map: barkTex,
         roughness: 0.9,
@@ -940,66 +1019,91 @@
       trunk.receiveShadow = true;
       treeGroup.add(trunk);
 
-      const tiers = 38;
-      const foliagePalette = [0x0b4f2b, 0x0f6638, 0x137a43, 0x093f22, 0x168a4c];
-      const snowCapMat = new THREE.MeshStandardMaterial({
-        color: 0xf1f5f9,
+      const innerCoreGeo = new THREE.ConeGeometry(2.15 * TREE_SCALE, 5.8 * TREE_SCALE, 24);
+      const innerCoreMat = new THREE.MeshStandardMaterial({
+        color: 0x07331b,
+        roughness: 0.85
+      });
+      const innerCore = new THREE.Mesh(innerCoreGeo, innerCoreMat);
+      innerCore.position.y = 4.15 * TREE_SCALE;
+      treeGroup.add(innerCore);
+
+      const needleTex = createPineNeedleBranchTexture();
+      const branchMat = new THREE.MeshStandardMaterial({
+        map: needleTex,
+        alphaTest: 0.28,
+        side: THREE.DoubleSide,
         roughness: 0.72,
         metalness: 0.05
       });
 
-      for (let i = 0; i < tiers; i++) {
-        const t = i / (tiers - 1);
-        const yPos = (1.28 + t * 6.05) * TREE_SCALE;
-        const radius = (2.68 * Math.pow(1 - t * 0.87, 0.84) + 0.18) * TREE_SCALE;
-        const height = (0.72 * (1 - t * 0.42) + 0.24) * TREE_SCALE;
-        const radialSegs = Math.max(18, Math.floor(38 * (1 - t * 0.45)));
+      const layers = 26;
+      for (let layer = 0; layer < layers; layer++) {
+        const t = layer / (layers - 1);
+        const yBase = (1.22 + t * 5.85) * TREE_SCALE;
+        const maxBranchLen = (2.58 * Math.pow(1 - t * 0.86, 0.82) + 0.26) * TREE_SCALE;
+        const branchesInRing = Math.max(7, Math.round(22 * (1 - t * 0.52)));
 
-        const coneGeo = new THREE.ConeGeometry(radius, height, radialSegs, 1);
-        const pos = coneGeo.attributes.position;
-        for (let k = 0; k < pos.count; k++) {
-          const vx = pos.getX(k);
-          const vy = pos.getY(k);
-          const vz = pos.getZ(k);
-          const ang = Math.atan2(vz, vx);
-          const wave = Math.sin(ang * 7 + i * 0.9) * 0.045 * TREE_SCALE * (1 - t * 0.5);
-          const rCur = Math.hypot(vx, vz);
-          if (rCur > 0.01) {
-            const scaleFactor = (rCur + wave) / rCur;
-            pos.setX(k, vx * scaleFactor);
-            pos.setZ(k, vz * scaleFactor);
+        for (let b = 0; b < branchesInRing; b++) {
+          const angle = (b / branchesInRing) * Math.PI * 2 + layer * 0.47 + (Math.random() - 0.5) * 0.14;
+          const bLen = maxBranchLen * (0.86 + Math.random() * 0.24);
+          const bWidth = bLen * 0.68;
+
+          const branchPivot = new THREE.Group();
+          branchPivot.position.set(0, yBase + (Math.random() - 0.5) * 0.08 * TREE_SCALE, 0);
+          branchPivot.rotation.y = angle;
+
+          const planeGeo = new THREE.PlaneGeometry(bWidth, bLen, 2, 3);
+          const posAttr = planeGeo.attributes.position;
+          for (let k = 0; k < posAttr.count; k++) {
+            const py = posAttr.getY(k);
+            const normAlong = (py + bLen * 0.5) / bLen;
+            const droopZ = -Math.pow(normAlong, 1.8) * 0.16 * bLen;
+            posAttr.setZ(k, droopZ);
           }
-          if (vy < -height * 0.35) {
-            pos.setY(k, vy - Math.abs(Math.sin(ang * 9 + i)) * 0.045 * TREE_SCALE);
-          }
-        }
-        coneGeo.computeVertexNormals();
+          planeGeo.computeVertexNormals();
 
-        const foliageMat = new THREE.MeshStandardMaterial({
-          color: foliagePalette[i % foliagePalette.length],
-          roughness: 0.68,
-          metalness: 0.08,
-          flatShading: false
-        });
+          const frond1 = new THREE.Mesh(planeGeo, branchMat);
+          frond1.position.set(0, 0, bLen * 0.48);
+          frond1.rotation.x = Math.PI * 0.58 - t * 0.14;
+          frond1.rotation.z = 0.24;
+          frond1.castShadow = true;
+          frond1.receiveShadow = true;
 
-        const tierMesh = new THREE.Mesh(coneGeo, foliageMat);
-        tierMesh.position.y = yPos;
-        tierMesh.rotation.y = i * 0.42;
-        tierMesh.castShadow = true;
-        tierMesh.receiveShadow = true;
-        treeGroup.add(tierMesh);
+          const frond2 = new THREE.Mesh(planeGeo, branchMat);
+          frond2.position.set(0, 0.02 * TREE_SCALE, bLen * 0.48);
+          frond2.rotation.x = Math.PI * 0.58 - t * 0.14;
+          frond2.rotation.z = -0.24;
+          frond2.castShadow = true;
 
-        if (i < tiers - 2 && i % 2 === 0) {
-          const snowGeo = new THREE.ConeGeometry(radius * 0.96, height * 0.34, radialSegs, 1, true);
-          const snowCone = new THREE.Mesh(snowGeo, snowCapMat);
-          snowCone.position.y = yPos + height * 0.14;
-          snowCone.rotation.y = tierMesh.rotation.y;
-          treeGroup.add(snowCone);
+          branchPivot.add(frond1, frond2);
+          treeGroup.add(branchPivot);
         }
       }
 
-      const bulbCount = 340;
-      const bulbGeo = new THREE.SphereGeometry(0.042 * TREE_SCALE, 10, 10);
+      const ribbonPoints = [];
+      const ribbonSteps = 180;
+      for (let i = 0; i <= ribbonSteps; i++) {
+        const p = i / ribbonSteps;
+        const ang = p * Math.PI * 2 * 5.2;
+        const y = (1.35 + p * 5.7) * TREE_SCALE;
+        const r = (2.52 * Math.pow(1 - p * 0.86, 0.82) + 0.24) * TREE_SCALE;
+        ribbonPoints.push(new THREE.Vector3(Math.cos(ang) * r, y, Math.sin(ang) * r));
+      }
+      const ribbonCurve = new THREE.CatmullRomCurve3(ribbonPoints);
+      const ribbonGeo = new THREE.TubeGeometry(ribbonCurve, 180, 0.032 * TREE_SCALE, 8, false);
+      const ribbonMat = new THREE.MeshStandardMaterial({
+        color: 0xdc2626,
+        emissive: 0x7f1d1d,
+        emissiveIntensity: 0.35,
+        roughness: 0.35,
+        metalness: 0.3
+      });
+      const ribbonMesh = new THREE.Mesh(ribbonGeo, ribbonMat);
+      treeGroup.add(ribbonMesh);
+
+      const bulbCount = 260;
+      const bulbGeo = new THREE.SphereGeometry(0.036 * TREE_SCALE, 10, 10);
       const bulbMat = new THREE.MeshStandardMaterial({
         color: 0xfffbeb,
         emissive: 0xffb703,
@@ -1011,20 +1115,19 @@
 
       const dummy = new THREE.Object3D();
       const colorHelper = new THREE.Color();
-      const lightColors = [0xffd166, 0xfff3b0, 0xfbbf24, 0xf87171, 0x38bdf8, 0xc084fc];
+      const lightColors = [0xffd166, 0xfff3b0, 0xfbbf24, 0xf87171, 0x38bdf8];
 
       for (let b = 0; b < bulbCount; b++) {
         const progress = b / bulbCount;
-        const turns = 9.5;
-        const angle = progress * Math.PI * 2 * turns;
-        const y = (1.35 + progress * 5.95) * TREE_SCALE;
-        const r = (2.62 * Math.pow(1 - progress * 0.87, 0.84) + 0.14) * TREE_SCALE;
+        const angle = progress * Math.PI * 2 * 8.5 + 0.8;
+        const y = (1.35 + progress * 5.75) * TREE_SCALE;
+        const r = (2.54 * Math.pow(1 - progress * 0.86, 0.82) + 0.22) * TREE_SCALE;
 
         const x = Math.cos(angle) * r;
         const z = Math.sin(angle) * r;
 
         dummy.position.set(x, y, z);
-        dummy.scale.setScalar(0.8 + (b % 3) * 0.25);
+        dummy.scale.setScalar(0.8 + (b % 3) * 0.22);
         dummy.updateMatrix();
         fairyLightsMesh.setMatrixAt(b, dummy.matrix);
 
@@ -1033,7 +1136,7 @@
 
         fairyLightData.push({
           basePos: new THREE.Vector3(x, y, z),
-          baseScale: 0.8 + (b % 3) * 0.25,
+          baseScale: 0.8 + (b % 3) * 0.22,
           phase: b * 0.65,
           speed: 1.6 + (b % 5) * 0.35
         });
@@ -1042,7 +1145,7 @@
       if (fairyLightsMesh.instanceColor) fairyLightsMesh.instanceColor.needsUpdate = true;
       treeGroup.add(fairyLightsMesh);
 
-      buildTopStar(0, 7.72 * TREE_SCALE, 0);
+      buildTopStar(0, 7.45 * TREE_SCALE, 0);
 
       bellsGroup = new THREE.Group();
       treeGroup.add(bellsGroup);
@@ -1054,8 +1157,8 @@
     function buildTopStar(x, y, z) {
       const starShape = new THREE.Shape();
       const points = 5;
-      const outerRadius = 0.56 * TREE_SCALE;
-      const innerRadius = 0.24 * TREE_SCALE;
+      const outerRadius = 0.54 * TREE_SCALE;
+      const innerRadius = 0.23 * TREE_SCALE;
 
       for (let i = 0; i < points * 2; i++) {
         const r = i % 2 === 0 ? outerRadius : innerRadius;
@@ -1068,12 +1171,12 @@
       starShape.closePath();
 
       const extrudeGeo = new THREE.ExtrudeGeometry(starShape, {
-        depth: 0.16 * TREE_SCALE,
+        depth: 0.15 * TREE_SCALE,
         bevelEnabled: true,
         bevelSegments: 3,
         steps: 1,
-        bevelSize: 0.045 * TREE_SCALE,
-        bevelThickness: 0.045 * TREE_SCALE
+        bevelSize: 0.04 * TREE_SCALE,
+        bevelThickness: 0.04 * TREE_SCALE
       });
       extrudeGeo.center();
 
@@ -1089,7 +1192,7 @@
       starMesh.position.set(x, y, z);
       treeGroup.add(starMesh);
 
-      const haloGeo = new THREE.SphereGeometry(0.45 * TREE_SCALE, 24, 24);
+      const haloGeo = new THREE.SphereGeometry(0.42 * TREE_SCALE, 24, 24);
       const haloMat = new THREE.MeshBasicMaterial({
         color: 0xfde047,
         transparent: true,
@@ -1101,78 +1204,102 @@
       treeGroup.add(starHalo);
     }
 
-    function createColorfulOrnamentMesh(index) {
+    function createOrnamentMesh(index, type) {
       const group = new THREE.Group();
-
-      const ornamentPalette = [
-        { main: 0xe11d48, emissive: 0x881337, cap: 0xfacc15, ribbon: 0xfef08a },
-        { main: 0xf59e0b, emissive: 0x92400e, cap: 0xfef08a, ribbon: 0xffffff },
-        { main: 0x0ea5e9, emissive: 0x0369a1, cap: 0xe2e8f0, ribbon: 0xfacc15 },
-        { main: 0x10b981, emissive: 0x047857, cap: 0xfde047, ribbon: 0xfef9c3 },
-        { main: 0xa855f7, emissive: 0x6b21a8, cap: 0xfde047, ribbon: 0xf3e8ff },
-        { main: 0xec4899, emissive: 0x9d174d, cap: 0xfef08a, ribbon: 0xffffff },
-        { main: 0xf97316, emissive: 0x9a3412, cap: 0xfde047, ribbon: 0xfef3c7 },
-        { main: 0x14b8a6, emissive: 0x115e59, cap: 0xfacc15, ribbon: 0xffffff }
-      ];
-      const theme = ornamentPalette[index % ornamentPalette.length];
-
-      const ballGeo = new THREE.SphereGeometry(0.145 * TREE_SCALE, 24, 24);
-      const ballMat = new THREE.MeshStandardMaterial({
-        color: theme.main,
-        emissive: theme.emissive,
-        emissiveIntensity: 0.36,
-        metalness: 0.68,
-        roughness: 0.18
-      });
-      const ballMesh = new THREE.Mesh(ballGeo, ballMat);
-      ballMesh.position.y = -0.145 * TREE_SCALE;
-      ballMesh.castShadow = true;
-      group.add(ballMesh);
-
-      const stripeGeo = new THREE.TorusGeometry(0.144 * TREE_SCALE, 0.014 * TREE_SCALE, 10, 28);
-      const stripeMat = new THREE.MeshStandardMaterial({
-        color: theme.ribbon,
-        emissive: 0xfacc15,
-        emissiveIntensity: 0.25,
-        metalness: 0.75,
-        roughness: 0.2
-      });
-      const stripeMesh = new THREE.Mesh(stripeGeo, stripeMat);
-      stripeMesh.position.y = -0.145 * TREE_SCALE;
-      stripeMesh.rotation.x = Math.PI / 2;
-      group.add(stripeMesh);
-
-      const capGeo = new THREE.CylinderGeometry(0.042 * TREE_SCALE, 0.056 * TREE_SCALE, 0.055 * TREE_SCALE, 14);
       const capMat = new THREE.MeshStandardMaterial({
-        color: theme.cap,
+        color: 0xfacc15,
         metalness: 0.88,
         roughness: 0.2
       });
-      const capMesh = new THREE.Mesh(capGeo, capMat);
-      capMesh.position.y = 0.005 * TREE_SCALE;
+
+      if (type === "bell") {
+        const bellGoldMat = new THREE.MeshStandardMaterial({
+          color: 0xfbbf24,
+          emissive: 0x92400e,
+          emissiveIntensity: 0.35,
+          metalness: 0.88,
+          roughness: 0.18
+        });
+        const bellPts = [
+          new THREE.Vector2(0.01 * TREE_SCALE, 0.02 * TREE_SCALE),
+          new THREE.Vector2(0.065 * TREE_SCALE, 0.0),
+          new THREE.Vector2(0.095 * TREE_SCALE, -0.10 * TREE_SCALE),
+          new THREE.Vector2(0.145 * TREE_SCALE, -0.22 * TREE_SCALE),
+          new THREE.Vector2(0.165 * TREE_SCALE, -0.25 * TREE_SCALE),
+          new THREE.Vector2(0.13 * TREE_SCALE, -0.25 * TREE_SCALE)
+        ];
+        const bellGeo = new THREE.LatheGeometry(bellPts, 24);
+        const bellBody = new THREE.Mesh(bellGeo, bellGoldMat);
+        bellBody.castShadow = true;
+        group.add(bellBody);
+
+        const clapper = new THREE.Mesh(new THREE.SphereGeometry(0.036 * TREE_SCALE, 12, 12), capMat);
+        clapper.position.y = -0.25 * TREE_SCALE;
+        group.add(clapper);
+
+        const bowMat = new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.45 });
+        const bowLeft = new THREE.Mesh(new THREE.ConeGeometry(0.045 * TREE_SCALE, 0.09 * TREE_SCALE, 10), bowMat);
+        bowLeft.position.set(-0.045 * TREE_SCALE, 0.03 * TREE_SCALE, 0);
+        bowLeft.rotation.z = Math.PI / 2.2;
+        const bowRight = new THREE.Mesh(new THREE.ConeGeometry(0.045 * TREE_SCALE, 0.09 * TREE_SCALE, 10), bowMat);
+        bowRight.position.set(0.045 * TREE_SCALE, 0.03 * TREE_SCALE, 0);
+        bowRight.rotation.z = -Math.PI / 2.2;
+        group.add(bowLeft, bowRight);
+      } else {
+        const ballPalette = [
+          { main: 0xe11d48, emissive: 0x881337, ribbon: 0xfef08a },
+          { main: 0x0ea5e9, emissive: 0x0369a1, ribbon: 0xfacc15 },
+          { main: 0x10b981, emissive: 0x047857, ribbon: 0xfef9c3 },
+          { main: 0xa855f7, emissive: 0x6b21a8, ribbon: 0xf3e8ff },
+          { main: 0xf59e0b, emissive: 0x92400e, ribbon: 0xffffff },
+          { main: 0xec4899, emissive: 0x9d174d, ribbon: 0xffffff }
+        ];
+        const theme = ballPalette[index % ballPalette.length];
+
+        const ballGeo = new THREE.SphereGeometry(0.155 * TREE_SCALE, 24, 24);
+        const ballMat = new THREE.MeshStandardMaterial({
+          color: theme.main,
+          emissive: theme.emissive,
+          emissiveIntensity: 0.36,
+          metalness: 0.72,
+          roughness: 0.16
+        });
+        const ballMesh = new THREE.Mesh(ballGeo, ballMat);
+        ballMesh.position.y = -0.15 * TREE_SCALE;
+        ballMesh.castShadow = true;
+        group.add(ballMesh);
+
+        const stripeGeo = new THREE.TorusGeometry(0.154 * TREE_SCALE, 0.014 * TREE_SCALE, 10, 28);
+        const stripeMat = new THREE.MeshStandardMaterial({
+          color: theme.ribbon,
+          emissive: 0xfacc15,
+          emissiveIntensity: 0.25,
+          metalness: 0.78,
+          roughness: 0.2
+        });
+        const stripeMesh = new THREE.Mesh(stripeGeo, stripeMat);
+        stripeMesh.position.y = -0.15 * TREE_SCALE;
+        stripeMesh.rotation.x = Math.PI / 2;
+        group.add(stripeMesh);
+      }
+
+      const capMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.04 * TREE_SCALE, 0.052 * TREE_SCALE, 0.05 * TREE_SCALE, 14),
+        capMat
+      );
+      capMesh.position.y = 0.01 * TREE_SCALE;
       group.add(capMesh);
 
-      const ringGeo = new THREE.TorusGeometry(0.026 * TREE_SCALE, 0.008 * TREE_SCALE, 8, 16);
-      const ringMesh = new THREE.Mesh(ringGeo, capMat);
-      ringMesh.position.y = 0.042 * TREE_SCALE;
-      group.add(ringMesh);
-
-      const stringGeo = new THREE.CylinderGeometry(0.005 * TREE_SCALE, 0.005 * TREE_SCALE, 0.12 * TREE_SCALE, 6);
-      const stringMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
-      const stringMesh = new THREE.Mesh(stringGeo, stringMat);
-      stringMesh.position.y = 0.095 * TREE_SCALE;
-      group.add(stringMesh);
-
-      const hitGeo = new THREE.SphereGeometry(0.24 * TREE_SCALE, 12, 12);
+      const hitGeo = new THREE.SphereGeometry(0.25 * TREE_SCALE, 12, 12);
       const hitMat = new THREE.MeshBasicMaterial({ visible: false });
       const hitMesh = new THREE.Mesh(hitGeo, hitMat);
       hitMesh.position.y = -0.14 * TREE_SCALE;
       group.add(hitMesh);
 
-      return { group, hitMesh, ballMat };
+      return { group, hitMesh };
     }
 
-    function rebuildBellsOnTree() {
+    function rebuildOrnamentsOnTree() {
       while (bellsGroup.children.length > 0) {
         bellsGroup.remove(bellsGroup.children[0]);
       }
@@ -1193,15 +1320,16 @@
       for (let i = 0; i < total; i++) {
         const item = bellsData[i];
         const frac = total === 1 ? 0.5 : i / (total - 1);
-        const y = (1.55 + frac * 5.35) * TREE_SCALE;
-        const coneRadiusAtY = (2.68 * Math.pow(1 - frac * 0.87, 0.84) + 0.18) * TREE_SCALE;
-        const r = coneRadiusAtY + 0.11 * TREE_SCALE;
+        const y = (1.55 + frac * 5.05) * TREE_SCALE;
+        const coneRadiusAtY = (2.58 * Math.pow(1 - frac * 0.86, 0.82) + 0.26) * TREE_SCALE;
+        const r = coneRadiusAtY + 0.14 * TREE_SCALE;
         const theta = i * goldenAngle;
 
         const bx = Math.cos(theta) * r;
         const bz = Math.sin(theta) * r;
 
-        const { group, hitMesh, ballMat } = createColorfulOrnamentMesh(i);
+        const ornamentType = item.type || ((i + 1) % 3 === 0 ? "bell" : "ball");
+        const { group, hitMesh } = createOrnamentMesh(i, ornamentType);
         group.position.set(bx, y, bz);
 
         const outward = new THREE.Vector3(bx, 0, bz).normalize();
@@ -1214,7 +1342,8 @@
         const tagEl = document.createElement("button");
         tagEl.type = "button";
         tagEl.className = "bell-tag";
-        tagEl.innerHTML = `<span class="bell-dot"></span><span>${escapeHtml(item.name)}</span>`;
+        const badgeIcon = ornamentType === "bell" ? "🔔" : "🔮";
+        tagEl.innerHTML = `<span class="bell-dot"></span><span>${badgeIcon} ${escapeHtml(item.name)}</span>`;
         tagEl.addEventListener("click", (e) => {
           e.stopPropagation();
           focusAndOpenBell(i);
@@ -1232,7 +1361,6 @@
           data: item,
           group,
           hitMesh,
-          ballMat,
           labelEl: tagEl,
           basePos: new THREE.Vector3(bx, y, bz),
           swayPhase: i * 1.15
@@ -1310,10 +1438,6 @@
         tine.rotation.x = side * 0.55;
         deer.add(tine);
       });
-
-      const tail = new THREE.Mesh(new THREE.SphereGeometry(0.04 * TREE_SCALE, 8, 8), creamMat);
-      tail.position.set(-0.25 * TREE_SCALE, 0.06 * TREE_SCALE, 0);
-      deer.add(tail);
 
       const legGeo = new THREE.CylinderGeometry(0.024 * TREE_SCALE, 0.018 * TREE_SCALE, 0.22 * TREE_SCALE, 8);
       const hoofMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
@@ -1609,126 +1733,93 @@
         hitMesh: sm1.hitMesh,
         leftArmPivot: sm1.leftArmPivot,
         rightArmPivot: sm1.rightArmPivot,
-        orbitRadius: 4.9 * TREE_SCALE,
+        orbitRadius: 4.65 * TREE_SCALE,
         baseY: 0.04 * TREE_SCALE,
         speed: 0.22,
         phase: 2.35,
         bobAmp: 0.06 * TREE_SCALE
       });
 
-      const sm2 = createSnowmanCharacter(0.88, {
-        ...CHARACTER_GIFT_MAP[1],
-        name: "Người Tuyết Mini Vui Nhộn",
-        giftNumber: "06",
-        code: "QUA06"
-      });
-      scene.add(sm2.group);
+      const elf = createElfCharacter(0.98, CHARACTER_GIFT_MAP[2]);
+      scene.add(elf.group);
       festiveCharacters.push({
-        type: "snowman",
-        rig: sm2.group,
-        hitMesh: sm2.hitMesh,
-        leftArmPivot: sm2.leftArmPivot,
-        rightArmPivot: sm2.rightArmPivot,
-        orbitRadius: 5.4 * TREE_SCALE,
+        type: "elf",
+        rig: elf.group,
+        hitMesh: elf.hitMesh,
+        leftLeg: elf.leftLeg,
+        rightLeg: elf.rightLeg,
+        orbitRadius: 4.15 * TREE_SCALE,
         baseY: 0.04 * TREE_SCALE,
-        speed: -0.19,
-        phase: 3.9,
-        bobAmp: 0.05 * TREE_SCALE
+        speed: 0.34,
+        phase: 0.85,
+        bobAmp: 0.045 * TREE_SCALE
       });
 
-      for (let e = 0; e < 3; e++) {
-        const elfGiftNum = String(3 + e).padStart(2, "0");
-        const elfInfo = {
-          ...CHARACTER_GIFT_MAP[2],
-          name: `Chú Yêu Tinh Noel #${e + 1}`,
-          giftNumber: elfGiftNum,
-          code: `QUA${elfGiftNum}`
-        };
-        const elf = createElfCharacter(0.95, elfInfo);
-        scene.add(elf.group);
-        festiveCharacters.push({
-          type: "elf",
-          rig: elf.group,
-          hitMesh: elf.hitMesh,
-          leftLeg: elf.leftLeg,
-          rightLeg: elf.rightLeg,
-          orbitRadius: (3.85 + e * 0.25) * TREE_SCALE,
-          baseY: 0.04 * TREE_SCALE,
-          speed: 0.34,
-          phase: 2.1 + e * 0.72,
-          bobAmp: 0.045 * TREE_SCALE
-        });
-      }
-
-      for (let p = 0; p < 2; p++) {
-        const penGiftNum = String(4 + p * 3).padStart(2, "0");
-        const penInfo = {
-          ...CHARACTER_GIFT_MAP[3],
-          name: `Chim Cánh Cụt Đeo Khăn #${p + 1}`,
-          giftNumber: penGiftNum,
-          code: `QUA${penGiftNum}`
-        };
-        const pen = createPenguinCharacter(1.0, penInfo);
-        scene.add(pen.group);
-        festiveCharacters.push({
-          type: "penguin",
-          rig: pen.group,
-          hitMesh: pen.hitMesh,
-          orbitRadius: (4.45 + p * 0.65) * TREE_SCALE,
-          baseY: 0.04 * TREE_SCALE,
-          speed: -0.27,
-          phase: 2.7 + p * 1.1,
-          bobAmp: 0.03 * TREE_SCALE
-        });
-      }
+      const pen = createPenguinCharacter(1.05, CHARACTER_GIFT_MAP[3]);
+      scene.add(pen.group);
+      festiveCharacters.push({
+        type: "penguin",
+        rig: pen.group,
+        hitMesh: pen.hitMesh,
+        orbitRadius: 4.95 * TREE_SCALE,
+        baseY: 0.04 * TREE_SCALE,
+        speed: -0.27,
+        phase: 3.75,
+        bobAmp: 0.03 * TREE_SCALE
+      });
     }
 
-    function buildTenGiftBoxesUnderTree() {
+    function buildThreeGiftBoxesUnderTree() {
       while (giftsGroup.children.length > 0) {
         giftsGroup.remove(giftsGroup.children[0]);
       }
       document.getElementById("labels-layer").querySelectorAll(".gift-num-tag").forEach(el => el.remove());
       giftMeshes = [];
 
-      const count = 10;
-      const baseRadius = 3.25 * TREE_SCALE;
-      const giftColors = [0xb91c1c, 0x1d4ed8, 0x047857, 0xb45309, 0x7e22ce, 0xbe123c, 0x0f766e, 0x4338ca, 0xc2410c, 0x15803d];
-      const ribbonColors = [0xfacc15, 0xf8fafc, 0xfbbf24, 0xfef08a, 0xfde047, 0xfef9c3, 0xfcd34d, 0xfbbf24, 0xfef08a, 0xfde047];
+      const count = 3;
+      const baseRadius = 3.15 * TREE_SCALE;
+      const giftColors = [0xb91c1c, 0x1d4ed8, 0x047857];
+      const ribbonColors = [0xfacc15, 0xf8fafc, 0xfbbf24];
       const labelsLayer = document.getElementById("labels-layer");
 
       for (let i = 0; i < count; i++) {
         const numStr = String(i + 1).padStart(2, "0");
         const codeStr = `QUA${numStr}`;
-        const angle = (i / count) * Math.PI * 2 + 0.25;
-        const r = baseRadius + (i % 2 === 0 ? 0.18 * TREE_SCALE : -0.14 * TREE_SCALE);
-        const sz = (0.34 + (i % 3) * 0.06) * TREE_SCALE;
+        const angle = (i / count) * Math.PI * 2 + 0.52;
+        const r = baseRadius;
+        const sz = (0.56 + (i === 0 ? 0.06 : 0)) * TREE_SCALE;
 
         const boxGroup = new THREE.Group();
-        const boxGeo = new THREE.BoxGeometry(sz, sz * 0.92, sz);
+        const boxGeo = new THREE.BoxGeometry(sz, sz * 0.9, sz);
         const boxMat = new THREE.MeshStandardMaterial({
-          color: giftColors[i % giftColors.length],
-          roughness: 0.35,
-          metalness: 0.15
+          color: giftColors[i],
+          roughness: 0.32,
+          metalness: 0.16
         });
         const box = new THREE.Mesh(boxGeo, boxMat);
-        box.position.y = sz * 0.46;
+        box.position.y = sz * 0.45;
         box.castShadow = true;
         box.receiveShadow = true;
         boxGroup.add(box);
 
+        const lid = new THREE.Mesh(new THREE.BoxGeometry(sz * 1.05, sz * 0.16, sz * 1.05), boxMat);
+        lid.position.y = sz * 0.88;
+        lid.castShadow = true;
+        boxGroup.add(lid);
+
         const ribMat = new THREE.MeshStandardMaterial({
-          color: ribbonColors[i % ribbonColors.length],
-          metalness: 0.65,
+          color: ribbonColors[i],
+          metalness: 0.72,
           roughness: 0.2
         });
-        const rib1 = new THREE.Mesh(new THREE.BoxGeometry(sz + 0.03 * TREE_SCALE, sz * 0.94, 0.06 * TREE_SCALE), ribMat);
-        rib1.position.y = sz * 0.46;
-        const rib2 = new THREE.Mesh(new THREE.BoxGeometry(0.06 * TREE_SCALE, sz * 0.94, sz + 0.03 * TREE_SCALE), ribMat);
-        rib2.position.y = sz * 0.46;
+        const rib1 = new THREE.Mesh(new THREE.BoxGeometry(sz * 1.07, sz * 0.96, 0.08 * TREE_SCALE), ribMat);
+        rib1.position.y = sz * 0.48;
+        const rib2 = new THREE.Mesh(new THREE.BoxGeometry(0.08 * TREE_SCALE, sz * 0.96, sz * 1.07), ribMat);
+        rib2.position.y = sz * 0.48;
         boxGroup.add(rib1, rib2);
 
         const hitMesh = new THREE.Mesh(
-          new THREE.BoxGeometry(sz * 1.2, sz * 1.15, sz * 1.2),
+          new THREE.BoxGeometry(sz * 1.25, sz * 1.2, sz * 1.25),
           new THREE.MeshBasicMaterial({ visible: false })
         );
         hitMesh.position.y = sz * 0.55;
@@ -1742,7 +1833,7 @@
         boxGroup.add(hitMesh);
 
         boxGroup.position.set(Math.cos(angle) * r, 0.06 * TREE_SCALE, Math.sin(angle) * r);
-        boxGroup.rotation.y = -angle + 0.4;
+        boxGroup.rotation.y = -angle + 0.35;
         giftsGroup.add(boxGroup);
 
         const tagEl = document.createElement("button");
@@ -1759,7 +1850,7 @@
           group: boxGroup,
           hitMesh,
           labelEl: tagEl,
-          topY: sz * 1.05,
+          topY: sz * 1.08,
           data: giftPayload
         });
       }
@@ -1782,9 +1873,9 @@
     function buildMultiLayerSnow() {
       const flakeTex = createSnowflakeTexture();
       const layerConfigs = [
-        { count: 1400, size: 0.14 * TREE_SCALE, opacity: 0.72, speedY: 0.72, driftAmp: 0.35 * TREE_SCALE, maxR: 22 * TREE_SCALE, maxH: 15 * TREE_SCALE },
-        { count: 950, size: 0.24 * TREE_SCALE, opacity: 0.85, speedY: 1.05, driftAmp: 0.55 * TREE_SCALE, maxR: 18 * TREE_SCALE, maxH: 14 * TREE_SCALE },
-        { count: 480, size: 0.38 * TREE_SCALE, opacity: 0.95, speedY: 1.42, driftAmp: 0.8 * TREE_SCALE, maxR: 14 * TREE_SCALE, maxH: 13 * TREE_SCALE }
+        { count: 1200, size: 0.14 * TREE_SCALE, opacity: 0.72, speedY: 0.72, driftAmp: 0.35 * TREE_SCALE, maxR: 21 * TREE_SCALE, maxH: 14 * TREE_SCALE },
+        { count: 800, size: 0.24 * TREE_SCALE, opacity: 0.85, speedY: 1.05, driftAmp: 0.55 * TREE_SCALE, maxR: 17 * TREE_SCALE, maxH: 13 * TREE_SCALE },
+        { count: 400, size: 0.36 * TREE_SCALE, opacity: 0.95, speedY: 1.42, driftAmp: 0.75 * TREE_SCALE, maxR: 13 * TREE_SCALE, maxH: 12 * TREE_SCALE }
       ];
 
       snowLayers = [];
@@ -1830,13 +1921,13 @@
     }
 
     function buildMilkyWaySky() {
-      const starCount = 1400;
+      const starCount = 1200;
       const pos = new Float32Array(starCount * 3);
       const colors = new Float32Array(starCount * 3);
       const c = new THREE.Color();
 
       for (let i = 0; i < starCount; i++) {
-        const r = (36 + Math.random() * 44) * TREE_SCALE;
+        const r = (34 + Math.random() * 42) * TREE_SCALE;
         const theta = Math.random() * Math.PI * 2;
         const phi = Math.acos(Math.random() * 0.88 + 0.05);
 
@@ -1844,12 +1935,7 @@
         pos[i * 3 + 1] = r * Math.cos(phi);
         pos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
 
-        const bandFactor = Math.exp(-Math.pow((pos[i * 3 + 1] - pos[i * 3] * 0.35) / (14 * TREE_SCALE), 2));
-        if (bandFactor > 0.55 && Math.random() > 0.35) {
-          c.setHex(Math.random() > 0.5 ? 0xfde68a : 0xbae6fd);
-        } else {
-          c.setHex(Math.random() > 0.25 ? 0xf8fafc : 0xfde68a);
-        }
+        c.setHex(Math.random() > 0.25 ? 0xf8fafc : 0xfde68a);
         colors[i * 3] = c.r;
         colors[i * 3 + 1] = c.g;
         colors[i * 3 + 2] = c.b;
@@ -1869,19 +1955,14 @@
     }
 
     function onWindowResize() {
-      const { pixelRatio, width, height } = get1080pRenderSize();
+      const { width, height, pixelRatio } = getTargetRenderConfig();
+      updateResolutionButtonUI();
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height, false);
       renderer.domElement.style.width = "100%";
       renderer.domElement.style.height = "100%";
       renderer.setPixelRatio(pixelRatio);
-      if (composer) {
-        composer.setSize(width * pixelRatio, height * pixelRatio);
-      }
-      if (bloomPass) {
-        bloomPass.setSize(width * pixelRatio, height * pixelRatio);
-      }
       if (confettiCanvas) {
         confettiCanvas.width = window.innerWidth;
         confettiCanvas.height = window.innerHeight;
@@ -2000,9 +2081,9 @@
 
       if (santaRig) {
         const orbitAngle = elapsed * 0.24;
-        const orbitRadiusX = 5.55 * TREE_SCALE;
-        const orbitRadiusZ = 4.65 * TREE_SCALE;
-        const baseFlyY = (4.15 + Math.sin(elapsed * 1.15) * 0.32) * TREE_SCALE;
+        const orbitRadiusX = 5.25 * TREE_SCALE;
+        const orbitRadiusZ = 4.45 * TREE_SCALE;
+        const baseFlyY = (4.05 + Math.sin(elapsed * 1.15) * 0.3) * TREE_SCALE;
 
         const sx = Math.cos(orbitAngle) * orbitRadiusX;
         const sz = Math.sin(orbitAngle) * orbitRadiusZ;
@@ -2108,7 +2189,7 @@
         const sy = (-(tempVec.y * 0.5) + 0.5) * window.innerHeight;
         g.labelEl.style.left = `${sx}px`;
         g.labelEl.style.top = `${sy}px`;
-        g.labelEl.style.opacity = "0.95";
+        g.labelEl.style.opacity = "0.96";
         g.labelEl.style.zIndex = "11";
         g.labelEl.style.pointerEvents = "auto";
       });
@@ -2146,7 +2227,7 @@
       projectedLabels.sort((a, b) => a.depth - b.depth);
 
       const placedBoxes = [];
-      const boxW = 72;
+      const boxW = 76;
       const boxH = 26;
 
       projectedLabels.forEach((item) => {
@@ -2171,14 +2252,14 @@
           item.bell.labelEl.style.pointerEvents = "none";
           item.bell.labelEl.style.zIndex = "4";
         } else {
-          item.bell.labelEl.style.opacity = isHovered ? "1" : "0.92";
+          item.bell.labelEl.style.opacity = isHovered ? "1" : "0.94";
           item.bell.labelEl.style.pointerEvents = "auto";
           item.bell.labelEl.style.zIndex = isHovered ? "25" : "10";
           placedBoxes.push({ x: item.x, y: item.y });
         }
       });
 
-      composer.render();
+      renderer.render(scene, camera);
     }
 
     function focusAndOpenBell(index) {
@@ -2191,7 +2272,7 @@
 
       controlsTargetGoal.copy(worldPos);
       cameraFocusTarget = worldPos.clone()
-        .addScaledVector(dirOut, 2.2 * TREE_SCALE)
+        .addScaledVector(dirOut, 2.3 * TREE_SCALE)
         .add(new THREE.Vector3(0, 0.35 * TREE_SCALE, 0));
 
       openBellModal(targetBell.data);
@@ -2202,6 +2283,7 @@
       const modal = document.getElementById("bell-modal");
       const card = document.getElementById("bell-modal-card");
 
+      document.getElementById("modal-ornament-icon").textContent = bellData.type === "bell" ? "🔔" : "🔮";
       document.getElementById("modal-recipient-name").textContent = bellData.name;
       document.getElementById("bell-password-input").value = "";
       document.getElementById("bell-password-input").type = "password";
@@ -2265,7 +2347,7 @@
         document.getElementById("unlocked-message-view").classList.remove("hidden");
         document.getElementById("secret-message-body").textContent = selectedBellData.message;
         launchConfettiBurst();
-        showToast("🎉", `Đã mở quả chuông ${selectedBellData.name}!`);
+        showToast("🎉", `Đã mở lời chúc số ${selectedBellData.name}!`);
       } else {
         errEl.classList.remove("hidden");
         inputEl.classList.add("animate-shake", "border-rose-500");
@@ -2320,7 +2402,7 @@
       const errEl = document.getElementById("gift-password-error");
       const entered = inputEl.value.trim().toUpperCase();
 
-      const validCodes = ["QUA01", "QUA02", "QUA03", "QUA04", "QUA05", "QUA06", "QUA07", "QUA08", "QUA09", "QUA10", "NOEL2026", "QAG2026"];
+      const validCodes = ["QUA01", "QUA02", "QUA03", "NOEL2026", "QAG2026"];
       if (validCodes.includes(entered)) {
         errEl.classList.add("hidden");
         document.getElementById("gift-unlock-form").classList.add("hidden");
@@ -2358,15 +2440,15 @@
         .filter(({ item }) => item.name.toLowerCase().includes(q));
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="text-center text-slate-400 text-xs py-6">Không tìm thấy số quả chuông phù hợp.</div>`;
+        listEl.innerHTML = `<div class="text-center text-slate-400 text-xs py-6">Không tìm thấy số phù hợp.</div>`;
         return;
       }
 
       listEl.innerHTML = filtered.map(({ item, idx }) => `
         <button onclick="closeDirectoryModal(); focusAndOpenBell(${idx});" class="w-full text-left px-4 py-3 rounded-xl bg-slate-900/75 hover:bg-amber-400/20 border border-white/10 hover:border-amber-400/40 flex items-center justify-between transition group">
           <div class="flex items-center gap-3">
-            <span class="text-lg">🔔</span>
-            <span class="font-semibold text-sm text-white group-hover:text-amber-300 transition">Chuông số ${escapeHtml(item.name)}</span>
+            <span class="text-lg">${item.type === "bell" ? "🔔" : "🔮"}</span>
+            <span class="font-semibold text-sm text-white group-hover:text-amber-300 transition">Số ${escapeHtml(item.name)}</span>
           </div>
           <span class="text-xs text-amber-300/80 group-hover:translate-x-0.5 transition">Mở →</span>
         </button>
@@ -2416,7 +2498,7 @@
         <div class="p-3 rounded-xl bg-slate-900/80 border border-white/10 flex items-start justify-between gap-3">
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="font-bold text-sm text-amber-300">Chuông #${escapeHtml(b.name)}</span>
+              <span class="font-bold text-sm text-amber-300">Số #${escapeHtml(b.name)}</span>
               <span class="text-[11px] px-2 py-0.5 rounded bg-white/10 text-emerald-300 font-mono">MK: ${escapeHtml(b.password)}</span>
             </div>
             <p class="text-xs text-slate-300 mt-1 line-clamp-2">${escapeHtml(b.message)}</p>
@@ -2449,24 +2531,25 @@
             ...bellsData[idx],
             name,
             password,
-            hint: `Mật khẩu của chuông ${name} là: ${password}`,
+            hint: `Mật khẩu của số ${name} là: ${password}`,
             message
           };
-          showToast("✅", `Đã cập nhật chuông số ${name}`);
+          showToast("✅", `Đã cập nhật số ${name}`);
         }
       } else {
         bellsData.push({
-          id: "bell-" + Date.now(),
+          id: "ornament-" + Date.now(),
           name,
+          type: (bellsData.length + 1) % 3 === 0 ? "bell" : "ball",
           password,
-          hint: `Mật khẩu của chuông ${name} là: ${password}`,
+          hint: `Mật khẩu của số ${name} là: ${password}`,
           message
         });
-        showToast("🎄", `Đã thêm chuông số ${name} lên cây thông!`);
+        showToast("🎄", `Đã thêm số ${name} lên cây thông!`);
       }
 
       persistBellsData();
-      rebuildBellsOnTree();
+      rebuildOrnamentsOnTree();
       renderAdminBellsList();
       resetAdminForm();
     }
@@ -2485,9 +2568,9 @@
     function deleteBellItem(id) {
       bellsData = bellsData.filter(x => x.id !== id);
       persistBellsData();
-      rebuildBellsOnTree();
+      rebuildOrnamentsOnTree();
       renderAdminBellsList();
-      showToast("🗑️", "Đã xóa quả chuông");
+      showToast("🗑️", "Đã xóa vật trang trí");
     }
 
     function resetAdminForm() {
@@ -2495,17 +2578,17 @@
       document.getElementById("input-bell-name").value = "";
       document.getElementById("input-bell-pass").value = "";
       document.getElementById("input-bell-msg").value = "";
-      document.getElementById("btn-save-bell").textContent = "+ Thêm Quả Chuông";
+      document.getElementById("btn-save-bell").textContent = "+ Thêm Vật Trang Trí";
       document.getElementById("btn-cancel-edit").classList.add("hidden");
     }
 
     function resetToDefaultData() {
       bellsData = JSON.parse(JSON.stringify(DEFAULT_BELLS_DATA));
       persistBellsData();
-      rebuildBellsOnTree();
+      rebuildOrnamentsOnTree();
       renderAdminBellsList();
       resetAdminForm();
-      showToast("🔄", "Đã khôi phục 50 chuông mặc định 001–050 (noel001–noel050)");
+      showToast("🔄", "Đã khôi phục 25 quả trang trí 001–025");
     }
 
     function copyConfigForGitHub() {
@@ -2542,146 +2625,167 @@
 
     const CHRISTMAS_SONGS = [
       {
-        title: "We Wish You a Merry Christmas",
-        tempoMs: 340,
+        title: "1/6 • Đêm Thánh Vô Cùng (Silent Night)",
+        tempoMs: 520,
+        lyrics: [
+          "Đêm thánh vô cùng, giây phút tưng bừng, đất với trời se chữ đồng...",
+          "Ánh sao đêm bình yên soi lối, sưởi ấm những trái tim xa nhà.",
+          "Cầu chúc cho mọi gia đình một mùa Giáng sinh an lành và hạnh phúc."
+        ],
         notes: [
-          [392.00, 1], [523.25, 1], [523.25, 0.5], [587.33, 0.5], [523.25, 0.5], [493.88, 0.5],
-          [440.00, 1], [440.00, 1], [587.33, 1], [587.33, 0.5], [659.25, 0.5], [587.33, 0.5], [523.25, 0.5],
-          [493.88, 1], [392.00, 1], [659.25, 1], [659.25, 0.5], [698.46, 0.5], [659.25, 0.5], [587.33, 0.5],
-          [523.25, 1], [440.00, 1], [392.00, 0.5], [392.00, 0.5], [440.00, 1], [587.33, 1], [493.88, 1], [523.25, 2]
+          [392.00, 196.00, 1.5], [440.00, 196.00, 0.5], [392.00, 196.00, 1], [329.63, 130.81, 3],
+          [392.00, 196.00, 1.5], [440.00, 196.00, 0.5], [392.00, 196.00, 1], [329.63, 130.81, 3],
+          [587.33, 146.83, 2], [587.33, 146.83, 1], [493.88, 196.00, 3],
+          [523.25, 130.81, 2], [523.25, 130.81, 1], [392.00, 196.00, 3],
+          [440.00, 174.61, 2], [440.00, 174.61, 1], [523.25, 174.61, 1.5], [493.88, 174.61, 0.5], [440.00, 174.61, 1],
+          [392.00, 130.81, 1.5], [440.00, 130.81, 0.5], [392.00, 130.81, 1], [329.63, 130.81, 3]
         ]
       },
       {
-        title: "Hai Mùa Noel (Nhạc Việt)",
-        tempoMs: 420,
+        title: "2/6 • Giáng Sinh An Lành (We Wish You a Merry Christmas)",
+        tempoMs: 390,
+        lyrics: [
+          "Chúc bạn mùa Giáng sinh an lành và một năm mới ngập tràn bình an...",
+          "Dẫu năm qua có nhiều bộn bề, đêm nay hãy mỉm cười thật tươi nhé!",
+          "Niềm vui và yêu thương luôn ở ngay bên cạnh những người chân thành."
+        ],
         notes: [
-          [523.25, 1], [659.25, 1], [783.99, 1.5], [659.25, 0.5], [587.33, 1], [523.25, 1],
-          [440.00, 1.5], [523.25, 0.5], [587.33, 2], [493.88, 1], [392.00, 1],
-          [523.25, 1], [659.25, 1], [783.99, 1], [880.00, 1], [783.99, 1.5], [659.25, 0.5],
-          [587.33, 2], [523.25, 2]
+          [261.63, 130.81, 1], [349.23, 174.61, 1], [349.23, 174.61, 0.5], [392.00, 174.61, 0.5], [349.23, 174.61, 0.5], [329.63, 174.61, 0.5],
+          [293.66, 146.83, 1], [293.66, 146.83, 1], [392.00, 196.00, 1], [392.00, 196.00, 0.5], [440.00, 196.00, 0.5], [392.00, 196.00, 0.5], [349.23, 196.00, 0.5],
+          [329.63, 130.81, 1], [261.63, 130.81, 1], [440.00, 174.61, 1], [440.00, 174.61, 0.5], [466.16, 174.61, 0.5], [440.00, 174.61, 0.5], [392.00, 174.61, 0.5],
+          [349.23, 146.83, 1], [293.66, 146.83, 1], [261.63, 130.81, 0.5], [261.63, 130.81, 0.5], [293.66, 146.83, 1], [392.00, 196.00, 1], [329.63, 196.00, 1], [349.23, 174.61, 2]
         ]
       },
       {
-        title: "Jingle Bells",
-        tempoMs: 300,
+        title: "3/6 • Mùa Đông Năm Ấy (Last Christmas - Acoustic)",
+        tempoMs: 410,
+        lyrics: [
+          "Gió đông về ngang hiên, gợi nhớ những kỷ niệm đẹp của một năm đã qua...",
+          "Mong những điều dang dở sẽ hóa thành bài học dịu dàng cho ngày mai.",
+          "Chúc trái tim bạn luôn tìm thấy chốn bình yên giữa mùa đông lạnh."
+        ],
         notes: [
-          [659.25, 1], [659.25, 1], [659.25, 2], [659.25, 1], [659.25, 1], [659.25, 2],
-          [659.25, 1], [783.99, 1], [523.25, 1.5], [587.33, 0.5], [659.25, 2.5],
-          [698.46, 1], [698.46, 1], [698.46, 1.5], [698.46, 0.5], [698.46, 1], [659.25, 1], [659.25, 1], [659.25, 0.5], [659.25, 0.5],
-          [783.99, 1], [783.99, 1], [698.46, 1], [587.33, 1], [523.25, 3]
+          [493.88, 164.81, 1.5], [493.88, 164.81, 0.5], [440.00, 164.81, 1], [329.63, 164.81, 1],
+          [493.88, 130.81, 0.5], [493.88, 130.81, 0.5], [554.37, 130.81, 0.5], [440.00, 130.81, 1.5],
+          [440.00, 146.83, 0.5], [440.00, 146.83, 0.5], [493.88, 146.83, 0.5], [554.37, 146.83, 1], [493.88, 146.83, 1.5],
+          [440.00, 196.00, 0.5], [493.88, 196.00, 0.5], [440.00, 196.00, 1], [392.00, 196.00, 2]
         ]
       },
       {
-        title: "Bài Thánh Ca Buồn (Nhạc Việt)",
-        tempoMs: 450,
+        title: "4/6 • Chuông Ngân Vang (Jingle Bells - Piano Ấm)",
+        tempoMs: 360,
+        lyrics: [
+          "Tiếng chuông ngân vang khắp phố phường báo hiệu mùa lễ hội sum vầy...",
+          "Cùng nhau gác lại muộn phiền, sẻ chia tiếng cười bên cây thông sáng đèn.",
+          "Chúc bạn và những người thân yêu có một đêm Giáng sinh thật trọn vẹn!"
+        ],
         notes: [
-          [440.00, 1], [523.25, 1], [659.25, 1.5], [587.33, 0.5], [523.25, 1], [493.88, 1],
-          [440.00, 2], [392.00, 1], [440.00, 1], [523.25, 1.5], [659.25, 0.5],
-          [783.99, 1.5], [659.25, 0.5], [587.33, 1], [523.25, 1], [493.88, 2], [440.00, 2]
+          [329.63, 130.81, 1], [329.63, 130.81, 1], [329.63, 130.81, 2],
+          [329.63, 130.81, 1], [329.63, 130.81, 1], [329.63, 130.81, 2],
+          [329.63, 130.81, 1], [392.00, 196.00, 1], [261.63, 130.81, 1.5], [293.66, 146.83, 0.5], [329.63, 130.81, 2.5],
+          [349.23, 174.61, 1], [349.23, 174.61, 1], [349.23, 174.61, 1.5], [349.23, 174.61, 0.5],
+          [349.23, 130.81, 1], [329.63, 130.81, 1], [329.63, 130.81, 1], [329.63, 130.81, 0.5], [329.63, 130.81, 0.5],
+          [392.00, 196.00, 1], [392.00, 196.00, 1], [349.23, 196.00, 1], [293.66, 196.00, 1], [261.63, 130.81, 3]
         ]
       },
       {
-        title: "Silent Night",
-        tempoMs: 480,
-        notes: [
-          [587.33, 1.5], [659.25, 0.5], [587.33, 1], [493.88, 3],
-          [587.33, 1.5], [659.25, 0.5], [587.33, 1], [493.88, 3],
-          [880.00, 2], [880.00, 1], [739.99, 3],
-          [783.99, 2], [783.99, 1], [587.33, 3],
-          [659.25, 2], [659.25, 1], [783.99, 1.5], [739.99, 0.5], [659.25, 1],
-          [587.33, 1.5], [659.25, 0.5], [587.33, 1], [493.88, 3]
-        ]
-      },
-      {
-        title: "Liên Khúc Giáng Sinh Việt",
-        tempoMs: 350,
-        notes: [
-          [392.00, 1], [523.25, 1], [659.25, 1], [783.99, 1], [659.25, 1], [523.25, 1],
-          [587.33, 2], [493.88, 2], [523.25, 1], [659.25, 1], [587.33, 1], [493.88, 1],
-          [523.25, 3], [659.25, 1], [783.99, 1], [880.00, 1], [783.99, 1], [659.25, 2], [523.25, 2]
-        ]
-      },
-      {
-        title: "Joy to the World",
-        tempoMs: 330,
-        notes: [
-          [1046.50, 1.5], [987.77, 0.5], [880.00, 0.75], [783.99, 0.25], [659.25, 1.5], [587.33, 0.5],
-          [523.25, 1.5], [698.46, 0.5], [783.99, 2], [880.00, 0.5], [783.99, 0.5], [698.46, 1],
-          [659.25, 1.5], [523.25, 0.5], [523.25, 0.5], [659.25, 0.5], [783.99, 1.5], [698.46, 0.5],
-          [659.25, 1], [587.33, 1], [523.25, 2]
-        ]
-      },
-      {
-        title: "Deck the Halls",
-        tempoMs: 320,
-        notes: [
-          [783.99, 1.5], [698.46, 0.5], [659.25, 1], [587.33, 1],
-          [523.25, 1], [587.33, 1], [659.25, 1], [523.25, 1],
-          [659.25, 0.5], [783.99, 0.5], [880.00, 0.5], [783.99, 0.5], [698.46, 1], [659.25, 1],
-          [587.33, 2], [783.99, 1.5], [698.46, 0.5], [659.25, 1], [587.33, 1],
-          [523.25, 1], [587.33, 1], [659.25, 1], [523.25, 1], [587.33, 2], [523.25, 2]
-        ]
-      },
-      {
-        title: "O Holy Night",
+        title: "5/6 • Phép Màu Đêm Noel (Giai Điệu Hộp Nhạc)",
         tempoMs: 440,
+        lyrics: [
+          "Mỗi quả châu trên cây thông là một lời chúc chân thành Qag gửi gắm...",
+          "Hy vọng phép màu nhỏ bé sẽ mang bình an đến gõ cửa nhà bạn đêm nay.",
+          "Cảm ơn bạn đã ghé thăm khu vườn Giáng sinh nhỏ này!"
+        ],
         notes: [
-          [523.25, 1.5], [523.25, 0.5], [659.25, 1], [659.25, 1], [783.99, 1.5], [659.25, 0.5],
-          [523.25, 2], [659.25, 1.5], [587.33, 0.5], [659.25, 1], [783.99, 1],
-          [880.00, 2], [783.99, 1], [659.25, 1], [587.33, 2], [523.25, 2]
+          [523.25, 261.63, 1], [493.88, 246.94, 1], [440.00, 220.00, 1], [392.00, 196.00, 1],
+          [349.23, 174.61, 1], [329.63, 164.81, 1], [293.66, 146.83, 1], [392.00, 196.00, 1],
+          [523.25, 261.63, 1], [587.33, 293.66, 1], [659.25, 329.63, 1.5], [587.33, 293.66, 0.5],
+          [523.25, 261.63, 2], [392.00, 196.00, 2]
         ]
       },
       {
-        title: "Last Christmas",
-        tempoMs: 350,
+        title: "6/6 • Bình Yên Mùa Giáng Sinh (O Holy Night)",
+        tempoMs: 490,
+        lyrics: [
+          "Đêm sao lấp lánh dịu dàng ôm lấy thế gian trong sự tĩnh lặng bình yên...",
+          "Nguyện cầu sức khỏe, niềm tin và yêu thương luôn đong đầy trong từng ngày mới.",
+          "Chúc bạn một mùa Giáng sinh an lành, ấm áp và tràn đầy hy vọng."
+        ],
         notes: [
-          [659.25, 1], [659.25, 0.5], [587.33, 0.5], [523.25, 1], [659.25, 1],
-          [587.33, 1.5], [523.25, 0.5], [493.88, 2],
-          [587.33, 1], [587.33, 0.5], [523.25, 0.5], [493.88, 1], [587.33, 1],
-          [659.25, 2], [587.33, 2], [523.25, 2]
+          [329.63, 130.81, 1.5], [329.63, 130.81, 0.5], [392.00, 130.81, 1], [392.00, 130.81, 1],
+          [440.00, 174.61, 1.5], [440.00, 174.61, 0.5], [349.23, 174.61, 1], [440.00, 174.61, 1],
+          [523.25, 130.81, 2], [392.00, 130.81, 1], [329.63, 130.81, 1],
+          [293.66, 196.00, 2], [261.63, 130.81, 2]
         ]
       }
     ];
 
-    function playMusicBoxNote(freq, durationSec) {
+    function updateSongBannerUI() {
+      const song = CHRISTMAS_SONGS[currentSongIndex % CHRISTMAS_SONGS.length];
+      const titleEl = document.getElementById("current-song-title");
+      const lyricEl = document.getElementById("current-song-lyric");
+      if (titleEl) titleEl.textContent = song.title;
+      if (lyricEl && song.lyrics && song.lyrics.length > 0) {
+        const lineIdx = Math.floor(noteIndex / 6) % song.lyrics.length;
+        lyricEl.textContent = `"${song.lyrics[lineIdx]}"`;
+      }
+    }
+
+    function playWarmPianoChord(melodyFreq, bassFreq, durationSec) {
       if (!audioCtx || !musicPlaying) return;
       try {
         const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const osc2 = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
 
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(1450, now);
 
-        osc2.type = "triangle";
-        osc2.frequency.setValueAtTime(freq * 2, now);
+        const masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.0008, now);
+        masterGain.gain.exponentialRampToValueAtTime(0.075, now + 0.035);
+        masterGain.gain.exponentialRampToValueAtTime(0.0006, now + durationSec * 1.15);
 
-        const subGain = audioCtx.createGain();
-        subGain.gain.setValueAtTime(0.025, now);
+        filter.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
 
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.085, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec * 0.95);
+        const oscMain = audioCtx.createOscillator();
+        oscMain.type = "triangle";
+        oscMain.frequency.setValueAtTime(melodyFreq, now);
+        oscMain.connect(filter);
+        oscMain.start(now);
+        oscMain.stop(now + durationSec * 1.2);
 
-        osc.connect(gain);
-        osc2.connect(subGain);
-        subGain.connect(gain);
-        gain.connect(audioCtx.destination);
+        const oscHarmonic = audioCtx.createOscillator();
+        const harmGain = audioCtx.createGain();
+        harmGain.gain.setValueAtTime(0.22, now);
+        oscHarmonic.type = "sine";
+        oscHarmonic.frequency.setValueAtTime(melodyFreq * 2, now);
+        oscHarmonic.connect(harmGain);
+        harmGain.connect(filter);
+        oscHarmonic.start(now);
+        oscHarmonic.stop(now + durationSec * 0.9);
 
-        osc.start(now);
-        osc2.start(now);
-        osc.stop(now + durationSec);
-        osc2.stop(now + durationSec);
+        if (bassFreq) {
+          const oscBass = audioCtx.createOscillator();
+          const bassGain = audioCtx.createGain();
+          bassGain.gain.setValueAtTime(0.42, now);
+          oscBass.type = "sine";
+          oscBass.frequency.setValueAtTime(bassFreq, now);
+          oscBass.connect(bassGain);
+          bassGain.connect(filter);
+          oscBass.start(now);
+          oscBass.stop(now + durationSec * 1.2);
+        }
       } catch (e) {}
     }
 
     function scheduleNextNote() {
       if (!musicPlaying) return;
       const song = CHRISTMAS_SONGS[currentSongIndex % CHRISTMAS_SONGS.length];
-      const [freq, beats] = song.notes[noteIndex % song.notes.length];
+      const [melodyFreq, bassFreq, beats] = song.notes[noteIndex % song.notes.length];
       const stepMs = beats * song.tempoMs;
-      playMusicBoxNote(freq, stepMs / 1000);
+      playWarmPianoChord(melodyFreq, bassFreq, stepMs / 1000);
+      updateSongBannerUI();
       noteIndex++;
       musicTimer = setTimeout(scheduleNextNote, stepMs);
     }
@@ -2720,6 +2824,7 @@
     function autoStartMusicOnLoad() {
       musicPlaying = true;
       updateMusicButtonUI();
+      updateSongBannerUI();
       startMusicEngine();
 
       const unlockOnce = () => {
@@ -2754,8 +2859,9 @@
         musicPlaying = true;
         updateMusicButtonUI();
       }
+      updateSongBannerUI();
       startMusicEngine();
-      showToast("🎄", `Bài ${currentSongIndex + 1}/10: ${song.title}`);
+      showToast("🎄", song.title);
     }
 
     function toggleSnow() {
